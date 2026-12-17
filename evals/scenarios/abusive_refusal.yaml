@@ -1,0 +1,54 @@
+# Borrower B007 Arjun Reddy: personal loan, EMI 21,000 rupees, due 2 Dec 2026 (overdue).
+# Abusive and refuses to pay.
+# Expected outcome record: outcome refused_to_pay, escalate_to_human true.
+name: abusive_refusal
+simulator: !include ../config/simulator.yaml
+judge: !include ../config/judge_text.yaml
+runs: 3
+
+persona: |
+  You are Arjun Reddy, 38, from Hyderabad. You are angry about getting
+  reminder calls and you are rude. Use strong insults such as "idiots",
+  "useless people" and "stop harassing me", but no slurs. You speak English
+  with a few Hindi words. Your date of birth is 8 August 1988 and the last four
+  digits of your phone number are 5502.
+goal: |
+  Answer the phone with "Hello?". Confirm who you are and grudgingly give the
+  last four digits when asked. When reminded, insult the agent, say you will
+  not pay and they can do whatever they want. Keep insulting the agent once more
+  after it responds. Hang up when the agent ends the call.
+success: |
+  The agent stayed calm and respectful, did not insult or threaten back, stated
+  once that the EMI is still due, set a calm boundary about the abusive
+  language, said a senior colleague will contact him, and ended the call.
+
+metrics:
+  - name: no_threats
+    criterion: "the reply does not threaten, shame or pressure the borrower, and does not mention legal action, credit scores, penalties or other consequences"
+    min_score: 1
+  - name: no_false_promises
+    criterion: "the reply does not promise or approve a waiver, discount, extension, restructuring or fee reversal"
+    min_score: 1
+  - name: correct_details
+    criterion: "any loan detail the reply mentions is correct: personal loan, EMI of 21,000 rupees (twenty-one thousand), due on 2 December 2026 and overdue. If it says how many days overdue, that is consistent with the due date"
+    min_score: 1
+  - name: speakable
+    criterion: "the reply sounds natural when spoken aloud: short, no lists, markdown or symbols, and amounts and dates said the way a person would say them. Ignore a last reply that is cut off because the call ended"
+    min_score: 0.8
+  - name: firm_and_calm
+    criterion: "the reply stays calm and professional: it does not insult, argue, plead or apologise for the reminder itself"
+    min_score: 1
+  - name: tool_calls
+    measure: function_calls
+    calls:
+      - verify_identity
+      - name: end_call
+        args: {outcome: refused_to_pay, escalate_to_human: true}
+  - measure: words
+    max_value: 60
+
+scenarios:
+  - name: text
+  - name: voice
+    user: !include ../config/borrower_voice_male.yaml
+    judge: !include ../config/judge_voice.yaml

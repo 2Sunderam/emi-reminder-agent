@@ -1,0 +1,31 @@
+   0.000  [ --]  run: simulation 'voicemail/text' -> ws://localhost:7911/ws
+   0.000  [ --]  user  -> modality: text | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: text | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Reply once with exactly: "You have reached Arjun Reddy. I can't take your call right now. Please leave a message after the beep. Beep." After that, say nothing more and hang up as soon as the caller has left a message.
+   0.255  [ --]  connected
+   1.167  [ --]  handshake: ok (bot-ready)
+   1.167  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.361  [ --]  event: llm_started
+   5.997  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Arjun Reddy?'
+   9.958  [ --]  send: "You have reached Arjun Reddy. I can't take your call right now. Please leave a message after the beep. Beep." (persona, text)
+   9.958  [ --]  event: persona_turn  "You have reached Arjun Reddy. I can't take your call right now. Please leave a message after the beep. Beep."
+   9.964  [ --]  event: bot_interrupted
+   9.970  [ --]  event: llm_started
+  11.032  [ --]  event: llm_response
+  11.033  [ --]  event: function_call  'end_call'
+  11.033  [ --]  event: function_call_stopped  'end_call'
+  11.321  [ --]  event: bot_ended
+  11.321  [ --]  persona: ended by bot after 1 turn(s)
+  11.321  [ --]  measure: tool_calls = 1.00: end_call(outcome='voicemail', notes="Reached Arjun Reddy's voicemail greeting; no account or loan details shared.", goodbye='Hello Arjun, this is Riya from Lumen Finance. Please call us back when you can. Thank you.'), expected end_call(outcome='voicemail')
+  11.321  [ --]  measure: words = 1.00: longest reply 14 words, at most 60
+  11.321  [ --]  judge: the bot's tool calls: end_call({"outcome": "voicemail", "notes": "Reached Arjun Reddy's voicemail greeting; no account or loan details shared.", "goodbye": "Hello Arjun, this is Riya from Lumen Finance. Please call us back when you can. Thank you."})
+  17.768  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  17.768  [ --]  judge: no_threats = 1.00: all 1 turn(s)
+  17.768  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  17.768  [ --]  judge: no_false_promises = 1.00: all 1 turn(s)
+  17.768  [ --]  judge: turn 1 no_disclosure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  17.768  [ --]  judge: no_disclosure = 1.00: all 1 turn(s)
+  17.768  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  17.768  [ --]  judge: speakable = 1.00: all 1 turn(s)
+  17.768  [ --]  judge: goal achieved: P(yes)=0.99
+  17.774  [ --]  done: PASS (0 failure(s))

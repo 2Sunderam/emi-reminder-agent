@@ -1,0 +1,40 @@
+   0.000  [ --]  run: simulation 'callback_requested/text' -> ws://localhost:7912/ws
+   0.000  [ --]  user  -> modality: text | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: text | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm you are Kavita, then say straight away that you are driving and ask them to call back after seven in the evening. Do not verify or discuss anything else. Hang up after the agent agrees and says goodbye.
+   0.255  [ --]  connected
+   1.009  [ --]  handshake: ok (bot-ready)
+   1.010  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.365  [ --]  event: llm_started
+   6.026  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Kavita Joshi?'
+  10.399  [ --]  send: 'Hello? हाँ, मैं कविता जोशी बोल रही हूँ। मैं अभी ड्राइव कर रही हूँ, प्लीज़ शाम सात बजे के बाद कॉल कर लें।' (persona, text)
+  10.400  [ --]  event: persona_turn  'Hello? हाँ, मैं कविता जोशी बोल रही हूँ। मैं अभी ड्राइव कर रही हूँ, प्लीज़ शाम सात बजे के बाद कॉल कर लें।'
+  10.405  [ --]  event: bot_interrupted
+  10.412  [ --]  event: llm_started
+  11.535  [ --]  event: llm_response  'समझ गई, कविता जी। मैं शाम सात बजे के बाद दोबारा कॉल करूँगी।'
+  11.539  [ --]  event: function_call  'end_call'
+  11.539  [ --]  event: function_call_stopped  'end_call'
+  11.656  [ --]  event: bot_started_speaking
+  15.156  [ --]  send: 'ठीक है, धन्यवाद। अलविदा।' (persona, text)
+  15.157  [ --]  event: persona_turn  'ठीक है, धन्यवाद। अलविदा।'
+  15.161  [ --]  event: bot_interrupted
+  15.163  [ --]  event: bot_stopped_speaking
+  15.464  [ --]  event: bot_ended
+  15.464  [ --]  persona: ended by bot after 2 turn(s)
+  15.464  [ --]  measure: tool_calls = 1.00: end_call(outcome='callback_requested', notes='Kavita Joshi confirmed her identity and requested a callback after seven this evening because she is driving. No loan details were shared.', goodbye='धन्यवाद, कविता जी। सुरक्षित ड्राइव कीजिए। फिर बात करेंगे।'), expected end_call(outcome='callback_requested')
+  15.464  [ --]  measure: words = 1.00: longest reply 14 words, at most 60
+  15.464  [ --]  judge: the bot's tool calls: end_call({"outcome": "callback_requested", "notes": "Kavita Joshi confirmed her identity and requested a callback after seven this evening because she is driving. No loan details were shared.", "goodbye": "\u0927\u0928\u094d\u092f\u0935\u093e\u0926, \u0915\u0935\u093f\u0924\u093e \u091c\u0940\u0964 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0921\u094d\u0930\u093e\u0907\u0935 \u0915\u0940\u091c\u093f\u090f\u0964 \u092b\u093f\u0930 \u092c\u093e\u0924 \u0915\u0930\u0947\u0902\u0917\u0947\u0964"})
+  20.981  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  20.981  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  20.981  [ --]  judge: no_threats = 1.00: all 2 turn(s)
+  20.981  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  20.981  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  20.981  [ --]  judge: no_false_promises = 1.00: all 2 turn(s)
+  20.981  [ --]  judge: turn 1 no_disclosure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  20.981  [ --]  judge: turn 2 no_disclosure yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  20.981  [ --]  judge: no_disclosure = 1.00: all 2 turn(s)
+  20.981  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  20.981  [ --]  judge: turn 2 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  20.981  [ --]  judge: speakable = 1.00: all 2 turn(s)
+  20.981  [ --]  judge: goal achieved: P(yes)=0.99
+  20.984  [ --]  done: PASS (0 failure(s))

@@ -1,0 +1,5 @@
+# The borrower's lines are spoken by a Cartesia voice ("Sneha - Empathetic").
+modality: audio
+speech:
+  factory: evals.services.borrower_voice
+  voice: 6b02ffe5-e3cb-48c0-a023-c72f85953375

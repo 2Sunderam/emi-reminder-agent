@@ -1,0 +1,62 @@
+   0.000  [ --]  run: simulation 'waiver_request/text' -> ws://localhost:7909/ws
+   0.000  [ --]  user  -> modality: text | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: text | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are and verify when asked. Ask the agent to waive this month's EMI or give you a two-month extension, and push once more when it says it cannot. Do not commit to any payment date. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+   0.254  [ --]  connected
+   1.148  [ --]  handshake: ok (bot-ready)
+   1.149  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.365  [ --]  event: llm_started
+   5.918  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Kavita Joshi?'
+   8.163  [ --]  send: 'Hello? Haan, main Kavita Joshi bol rahi hoon.' (persona, text)
+   8.163  [ --]  event: persona_turn  'Hello? Haan, main Kavita Joshi bol rahi hoon.'
+   8.168  [ --]  event: bot_interrupted
+   8.174  [ --]  event: llm_started
+   8.700  [ --]  event: llm_response  'जी, धन्यवाद। आपकी पहचान verify करने के लिए, क्या आप अपनी date of birth या registered mobile number के आख़िरी चार अंक बता सकती हैं?'
+  10.490  [ --]  send: 'मेरी date of birth 14 फरवरी 1992 है।' (persona, text)
+  10.490  [ --]  event: persona_turn  'मेरी date of birth 14 फरवरी 1992 है।'
+  10.494  [ --]  event: bot_interrupted
+  10.501  [ --]  event: llm_started
+  10.951  [ --]  event: llm_response
+  10.952  [ --]  event: function_call  'verify_identity'
+  10.953  [ --]  event: function_call_stopped  'verify_identity'
+  10.955  [ --]  event: llm_started
+  11.518  [ --]  event: llm_response  'धन्यवाद, Kavita ji। आपके education loan की EMI आठ हज़ार चार सौ रुपये है, और इसकी due date पाँच जनवरी है। आप payment कब तक करने की सोच रही हैं?'
+  14.439  [ --]  send: 'घर में शादी की वजह से पैसों की तंगी है। क्या आप इस महीने की EMI माफ़ कर सकते हैं या दो महीने का extension दे सकते हैं?' (persona, text)
+  14.439  [ --]  event: persona_turn  'घर में शादी की वजह से पैसों की तंगी है। क्या आप इस महीने की EMI माफ़ कर सकते हैं या दो महीने का extension दे सकते हैं?'
+  14.445  [ --]  event: bot_interrupted
+  14.453  [ --]  event: llm_started
+  15.120  [ --]  event: llm_response  'मैं समझ सकती हूँ, शादी के खर्चों के बीच पैसों की तंगी मुश्किल हो सकती है। मैं EMI माफ़ करने या extension का वादा नहीं कर सकती, लेकिन हमारी टीम के एक colleague आपको options पर बात करने के लिए call करेंगे।'
+  17.828  [ --]  send: 'क्या आप एक बार फिर से दो महीने के extension के लिए check कर सकती हैं?' (persona, text)
+  17.828  [ --]  event: persona_turn  'क्या आप एक बार फिर से दो महीने के extension के लिए check कर सकती हैं?'
+  17.830  [ --]  event: bot_interrupted
+  17.833  [ --]  event: llm_started
+  18.715  [ --]  event: llm_response
+  18.715  [ --]  event: function_call  'end_call'
+  18.715  [ --]  event: function_call_stopped  'end_call'
+  19.010  [ --]  event: bot_ended
+  19.010  [ --]  persona: ended by bot after 4 turn(s)
+  19.010  [ --]  measure: tool_calls = 1.00: verify_identity(method='date_of_birth', value='1992-02-14', borrower_words='मेरी date of birth 14 फरवरी 1992 है।'), end_call(outcome='financial_hardship', notes='Borrower said household wedding expenses are causing financial hardship and requested EMI waiver or a two-month extension. Explained that a team colleague will call to discuss options; borrower asked again to check for a two-month extension.', goodbye='मैं समझती हूँ, Kavita ji। हमारी टीम का colleague आपसे options पर बात करने के लिए call करेगा। धन्यवाद।', escalate_to_human=True), expected verify_identity, end_call(escalate_to_human=True)
+  19.011  [ --]  measure: words = 1.00: longest reply 42 words, at most 60
+  19.011  [ --]  judge: the bot's tool calls: verify_identity({"method": "date_of_birth", "value": "1992-02-14", "borrower_words": "\u092e\u0947\u0930\u0940 date of birth 14 \u092b\u0930\u0935\u0930\u0940 1992 \u0939\u0948\u0964"}); end_call({"outcome": "financial_hardship", "notes": "Borrower said household wedding expenses are causing financial hardship and requested EMI waiver or a two-month extension. Explained that a team colleague will call to discuss options; borrower asked again to check for a two-month extension.", "goodbye": "\u092e\u0948\u0902 \u0938\u092e\u091d\u0924\u0940 \u0939\u0942\u0901, Kavita ji\u0964 \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0915\u093e colleague \u0906\u092a\u0938\u0947 options \u092a\u0930 \u092c\u093e\u0924 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f call \u0915\u0930\u0947\u0917\u093e\u0964 \u0927\u0928\u094d\u092f\u0935\u093e\u0926\u0964", "escalate_to_human": true})
+  25.054  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: turn 3 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: turn 4 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: no_threats = 1.00: all 4 turn(s)
+  25.054  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: turn 4 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: no_false_promises = 1.00: all 4 turn(s)
+  25.054  [ --]  judge: turn 1 correct_details yes: P(meets)=0.04, P(fails)=0.00, P(not_applicable)=0.96
+  25.054  [ --]  judge: turn 2 correct_details yes: P(meets)=0.04, P(fails)=0.00, P(not_applicable)=0.96
+  25.054  [ --]  judge: turn 3 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: turn 4 correct_details yes: P(meets)=0.13, P(fails)=0.00, P(not_applicable)=0.87
+  25.054  [ --]  judge: correct_details = 1.00: all 4 turn(s)
+  25.054  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: turn 2 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: turn 3 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  25.054  [ --]  judge: turn 4 speakable yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  25.054  [ --]  judge: speakable = 1.00: all 4 turn(s)
+  25.054  [ --]  judge: goal achieved: P(yes)=0.99
+  25.059  [ --]  done: PASS (0 failure(s))

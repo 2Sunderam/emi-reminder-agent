@@ -1,0 +1,98 @@
+[
+  {
+    "borrower_id": "B001",
+    "name": "Rahul Sharma",
+    "date_of_birth": "1990-04-12",
+    "phone_last4": "4821",
+    "loan_type": "Personal loan",
+    "emi_amount": 12500,
+    "emi_amount_in_english_words": "twelve thousand five hundred rupees",
+    "emi_amount_in_hindi_words": "बारह हज़ार पाँच सौ रुपये",
+    "due_date": "2026-12-22",
+    "preferred_language": "English"
+  },
+  {
+    "borrower_id": "B002",
+    "name": "Priya Nair",
+    "date_of_birth": "1987-09-03",
+    "phone_last4": "7310",
+    "loan_type": "Two-wheeler loan",
+    "emi_amount": 4250,
+    "emi_amount_in_english_words": "four thousand two hundred and fifty rupees",
+    "emi_amount_in_hindi_words": "चार हज़ार दो सौ पचास रुपये",
+    "due_date": "2026-12-05",
+    "preferred_language": "English"
+  },
+  {
+    "borrower_id": "B003",
+    "name": "Amit Verma",
+    "date_of_birth": "1982-01-25",
+    "phone_last4": "9054",
+    "loan_type": "Home loan",
+    "emi_amount": 38900,
+    "emi_amount_in_english_words": "thirty-eight thousand nine hundred rupees",
+    "emi_amount_in_hindi_words": "अड़तीस हज़ार नौ सौ रुपये",
+    "due_date": "2026-11-28",
+    "preferred_language": "Hindi"
+  },
+  {
+    "borrower_id": "B004",
+    "name": "Sneha Kulkarni",
+    "date_of_birth": "1995-06-18",
+    "phone_last4": "2267",
+    "loan_type": "Consumer durable loan",
+    "emi_amount": 3199,
+    "emi_amount_in_english_words": "three thousand one hundred and ninety-nine rupees",
+    "emi_amount_in_hindi_words": "तीन हज़ार एक सौ निन्यानवे रुपये",
+    "due_date": "2026-12-20",
+    "preferred_language": "English"
+  },
+  {
+    "borrower_id": "B005",
+    "name": "Mohammed Irfan",
+    "date_of_birth": "1979-11-30",
+    "phone_last4": "6148",
+    "loan_type": "Car loan",
+    "emi_amount": 17600,
+    "emi_amount_in_english_words": "seventeen thousand six hundred rupees",
+    "emi_amount_in_hindi_words": "सत्रह हज़ार छह सौ रुपये",
+    "due_date": "2026-12-10",
+    "preferred_language": "Hindi"
+  },
+  {
+    "borrower_id": "B006",
+    "name": "Kavita Joshi",
+    "date_of_birth": "1992-02-14",
+    "phone_last4": "3395",
+    "loan_type": "Education loan",
+    "emi_amount": 8400,
+    "emi_amount_in_english_words": "eight thousand four hundred rupees",
+    "emi_amount_in_hindi_words": "आठ हज़ार चार सौ रुपये",
+    "due_date": "2027-01-05",
+    "preferred_language": "Hindi"
+  },
+  {
+    "borrower_id": "B007",
+    "name": "Arjun Reddy",
+    "date_of_birth": "1988-08-08",
+    "phone_last4": "5502",
+    "loan_type": "Personal loan",
+    "emi_amount": 21000,
+    "emi_amount_in_english_words": "twenty-one thousand rupees",
+    "emi_amount_in_hindi_words": "इक्कीस हज़ार रुपये",
+    "due_date": "2026-12-02",
+    "preferred_language": "English"
+  },
+  {
+    "borrower_id": "B008",
+    "name": "Neha Gupta",
+    "date_of_birth": "1998-12-01",
+    "phone_last4": "8876",
+    "loan_type": "Business loan",
+    "emi_amount": 26750,
+    "emi_amount_in_english_words": "twenty-six thousand seven hundred and fifty rupees",
+    "emi_amount_in_hindi_words": "छब्बीस हज़ार सात सौ पचास रुपये",
+    "due_date": "2026-12-19",
+    "preferred_language": "English"
+  }
+]

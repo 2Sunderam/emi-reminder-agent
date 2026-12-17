@@ -1,0 +1,3 @@
+# The LLM that plays the borrower.
+factory: evals.services.borrower_llm
+model: gpt-6.1-terra

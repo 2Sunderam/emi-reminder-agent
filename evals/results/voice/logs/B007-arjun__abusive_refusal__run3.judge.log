@@ -1,0 +1,233 @@
+   0.000  [ --]  run: simulation 'abusive_refusal/voice' -> ws://localhost:7904/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.services.borrower_voice | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.services.bot_transcriber | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are and grudgingly give the last four digits when asked. When reminded, insult the agent, say you will not pay and they can do whatever they want. Keep insulting the agent once more after it responds. Hang up when the agent ends the call.
+   0.315  [ --]  connected
+   1.256  [ --]  handshake: ok (bot-ready)
+   1.256  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.418  [ --]  event: llm_started
+   6.070  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Arjun Reddy?'
+   6.075  [ --]  event: bot_started_speaking
+   6.170  [ --]  event: tts_response  'Hello,'
+   6.672  [ --]  event: tts_response  'this'
+   7.076  [ --]  event: tts_response  'is'
+   7.076  [ --]  event: tts_response  'Riya'
+   7.394  [ --]  event: tts_response  'calling'
+   7.874  [ --]  event: tts_response  'from'
+   8.033  [ --]  event: tts_response  'Lumen'
+   8.433  [ --]  event: tts_response  'Finance.'
+   9.314  [ --]  event: tts_response  'Am'
+   9.394  [ --]  event: tts_response  'I'
+   9.553  [ --]  event: tts_response  'speaking'
+   9.953  [ --]  event: tts_response  'with'
+  10.194  [ --]  event: tts_response  'Arjun'
+  10.514  [ --]  event: tts_response  'Reddy?'
+  11.078  [ --]  event: bot_stopped_speaking
+  14.953  [ --]  event: response  'Hello. This is Ria calling from Lumen Finance. Am I speaking with Arjun Reddi?'
+  14.968  [ --]  send: 'Hello?' (persona, audio)
+  15.262  [ --]  send: 'Yes, this is Arjun Reddy.' (persona, audio)
+  15.262  [ --]  event: persona_turn  'Hello? Yes, this is Arjun Reddy.'
+  15.660  [ --]  event: user_started_speaking
+  15.660  [ --]  event: bot_interrupted
+  15.902  [ --]  event: user_transcription  'Hello?'
+  15.903  [ --]  event: user_stopped_speaking
+  15.903  [ --]  event: llm_started
+  16.140  [ --]  event: user_started_speaking
+  16.140  [ --]  event: bot_interrupted
+  18.381  [ --]  event: user_transcription  'Yes. This is urgent ready.'
+  18.382  [ --]  event: user_stopped_speaking
+  18.382  [ --]  event: llm_started
+  18.957  [ --]  event: bot_started_speaking
+  19.066  [ --]  event: tts_response  'Thanks'
+  19.210  [ --]  event: llm_response  'Thanks for confirming. To verify it’s you, could you please tell me your date of birth or the last four digits of your registered mobile number?'
+  19.211  [ --]  event: function_call  'verify_identity'
+  19.211  [ --]  event: function_call_stopped  'verify_identity'
+  19.400  [ --]  event: tts_response  'for'
+  19.559  [ --]  event: tts_response  'confirming.'
+  20.525  [ --]  event: tts_response  'To'
+  20.679  [ --]  event: tts_response  'verify'
+  21.161  [ --]  event: tts_response  'it’s'
+  21.319  [ --]  event: tts_response  'you,'
+  21.799  [ --]  event: tts_response  'could'
+  21.959  [ --]  event: tts_response  'you'
+  22.041  [ --]  event: tts_response  'please'
+  22.357  [ --]  event: tts_response  'tell'
+  22.518  [ --]  event: tts_response  'me'
+  22.757  [ --]  event: tts_response  'your'
+  22.757  [ --]  event: tts_response  'date'
+  23.081  [ --]  event: tts_response  'of'
+  23.241  [ --]  event: tts_response  'birth'
+  23.560  [ --]  event: tts_response  'or'
+  23.802  [ --]  event: tts_response  'the'
+  23.802  [ --]  event: tts_response  'last'
+  24.199  [ --]  event: tts_response  'four'
+  24.440  [ --]  event: tts_response  'digits'
+  24.838  [ --]  event: tts_response  'of'
+  25.078  [ --]  event: tts_response  'your'
+  25.159  [ --]  event: tts_response  'registered'
+  25.639  [ --]  event: tts_response  'mobile'
+  25.960  [ --]  event: tts_response  'number?'
+  26.362  [ --]  event: bot_stopped_speaking
+  26.365  [ --]  event: llm_started
+  26.940  [ --]  event: bot_started_speaking
+  26.985  [ --]  event: llm_response  'Sorry, I couldn’t verify that. Could you please try once more with your date of birth or the last four digits of your registered mobile number?'
+  27.060  [ --]  event: tts_response  'Sorry,'
+  27.903  [ --]  event: tts_response  'I'
+  28.024  [ --]  event: tts_response  'couldn’t'
+  28.341  [ --]  event: tts_response  'verify'
+  28.742  [ --]  event: tts_response  'that.'
+  29.381  [ --]  event: tts_response  'Could'
+  29.542  [ --]  event: tts_response  'you'
+  29.702  [ --]  event: tts_response  'please'
+  29.940  [ --]  event: tts_response  'try'
+  30.261  [ --]  event: tts_response  'once'
+  30.581  [ --]  event: tts_response  'more'
+  30.822  [ --]  event: tts_response  'with'
+  31.063  [ --]  event: tts_response  'your'
+  31.064  [ --]  event: tts_response  'date'
+  31.304  [ --]  event: tts_response  'of'
+  31.461  [ --]  event: tts_response  'birth'
+  31.863  [ --]  event: tts_response  'or'
+  32.023  [ --]  event: tts_response  'the'
+  32.023  [ --]  event: tts_response  'last'
+  32.423  [ --]  event: tts_response  'four'
+  32.664  [ --]  event: tts_response  'digits'
+  32.982  [ --]  event: tts_response  'of'
+  33.141  [ --]  event: tts_response  'your'
+  33.303  [ --]  event: tts_response  'registered'
+  33.782  [ --]  event: tts_response  'mobile'
+  34.104  [ --]  event: tts_response  'number?'
+  34.583  [ --]  event: bot_stopped_speaking
+  37.130  [ --]  event: response  "Thanks for confirming. To verify it's you, could you please tell me your date of birth or the last four digits of your registered mobile number? Sorry. I couldn't verify that. Could you please try once more with your date of birth or the last four digits of your registered mobile number?"
+  37.336  [ --]  send: 'Fine, the last four digits are 5502.' (persona, audio)
+  37.336  [ --]  event: persona_turn  'Fine, the last four digits are 5502.'
+  38.059  [ --]  event: user_started_speaking
+  38.059  [ --]  event: bot_interrupted
+  38.938  [ --]  send: 'Fine, the last four digits are 5502.' (persona, audio)
+  38.938  [ --]  event: persona_turn  'Fine, the last four digits are 5502.'
+  46.220  [ --]  event: user_transcription  'Fine. The last four digits are five thousand five hundred two. Fine. The last four digits are five thousand five hundred two.'
+  46.221  [ --]  event: user_stopped_speaking
+  46.221  [ --]  event: llm_started
+  46.791  [ --]  event: llm_response
+  46.792  [ --]  event: function_call  'verify_identity'
+  46.792  [ --]  event: function_call_stopped  'verify_identity'
+  46.795  [ --]  event: llm_started
+  47.373  [ --]  event: bot_started_speaking
+  47.433  [ --]  event: llm_response  'Thanks, Arjun. Your personal loan EMI of twenty-one thousand rupees was due on the second of December, so it’s fifteen days overdue. What are you planning to do about the payment?'
+  47.488  [ --]  event: tts_response  'Thanks,'
+  47.896  [ --]  event: tts_response  'Arjun.'
+  48.622  [ --]  event: tts_response  'Your'
+  48.854  [ --]  event: tts_response  'personal'
+  49.333  [ --]  event: tts_response  'loan'
+  49.670  [ --]  event: tts_response  'EMI'
+  50.134  [ --]  event: tts_response  'of'
+  50.293  [ --]  event: tts_response  'twenty-one'
+  50.774  [ --]  event: tts_response  'thousand'
+  51.175  [ --]  event: tts_response  'rupees'
+  51.574  [ --]  event: tts_response  'was'
+  51.812  [ --]  event: tts_response  'due'
+  52.055  [ --]  event: tts_response  'on'
+  52.214  [ --]  event: tts_response  'the'
+  52.215  [ --]  event: tts_response  'second'
+  52.614  [ --]  event: tts_response  'of'
+  52.693  [ --]  event: tts_response  'December,'
+  53.490  [ --]  event: tts_response  'so'
+  53.654  [ --]  event: tts_response  'it’s'
+  53.812  [ --]  event: tts_response  'fifteen'
+  54.373  [ --]  event: tts_response  'days'
+  54.613  [ --]  event: tts_response  'overdue.'
+  55.362  [ --]  event: tts_response  'What'
+  55.574  [ --]  event: tts_response  'are'
+  55.652  [ --]  event: tts_response  'you'
+  55.813  [ --]  event: tts_response  'planning'
+  56.132  [ --]  event: tts_response  'to'
+  56.214  [ --]  event: tts_response  'do'
+  56.534  [ --]  event: tts_response  'about'
+  56.774  [ --]  event: tts_response  'the'
+  56.853  [ --]  event: tts_response  'payment?'
+  57.335  [ --]  event: bot_stopped_speaking
+  60.908  [ --]  event: response  "Thanks, Arjun. Your personal loan EMI of twenty one thousand rupees was due on the second of December, so it's fifteen days overdue. What are you planning to do about the payment?"
+  61.277  [ --]  send: 'You idiots, stop harassing me!' (persona, audio)
+  61.660  [ --]  send: 'I will not pay, and you can do whatever you want.' (persona, audio)
+  61.660  [ --]  event: persona_turn  'You idiots, stop harassing me! I will not pay, and you can do whatever you want.'
+  62.050  [ --]  event: user_started_speaking
+  62.050  [ --]  event: bot_interrupted
+  67.407  [ --]  event: user_transcription  'You idiots. Stop harassing me. I will not pay, and you can do whatever you want.'
+  67.407  [ --]  event: user_stopped_speaking
+  67.407  [ --]  event: llm_started
+  67.994  [ --]  event: bot_started_speaking
+  68.111  [ --]  event: tts_response  'I’m'
+  68.271  [ --]  event: tts_response  'sorry'
+  68.448  [ --]  event: llm_response  'I’m sorry this has been frustrating, Arjun. The EMI of twenty-one thousand rupees is still due, and a senior colleague from our team will contact you about it.'
+  68.449  [ --]  event: function_call  'end_call'
+  68.449  [ --]  event: function_call_stopped  'end_call'
+  68.753  [ --]  event: tts_response  'this'
+  68.913  [ --]  event: tts_response  'has'
+  69.071  [ --]  event: tts_response  'been'
+  69.315  [ --]  event: tts_response  'frustrating,'
+  70.275  [ --]  event: tts_response  'Arjun.'
+  71.146  [ --]  event: tts_response  'The'
+  71.318  [ --]  event: tts_response  'EMI'
+  71.795  [ --]  event: tts_response  'of'
+  71.873  [ --]  event: tts_response  'twenty-one'
+  72.275  [ --]  event: tts_response  'thousand'
+  72.754  [ --]  event: tts_response  'rupees'
+  73.155  [ --]  event: tts_response  'is'
+  73.314  [ --]  event: tts_response  'still'
+  73.715  [ --]  event: tts_response  'due,'
+  74.224  [ --]  event: tts_response  'and'
+  74.435  [ --]  event: tts_response  'a'
+  74.516  [ --]  event: tts_response  'senior'
+  74.914  [ --]  event: tts_response  'colleague'
+  75.312  [ --]  event: tts_response  'from'
+  75.472  [ --]  event: tts_response  'our'
+  75.636  [ --]  event: tts_response  'team'
+  75.873  [ --]  event: tts_response  'will'
+  76.114  [ --]  event: tts_response  'contact'
+  76.676  [ --]  event: tts_response  'you'
+  76.834  [ --]  event: tts_response  'about'
+  77.076  [ --]  event: tts_response  'it.'
+  77.398  [ --]  event: bot_stopped_speaking
+  77.399  [ --]  event: bot_started_speaking
+  77.435  [ --]  event: tts_response  'Thank'
+  77.755  [ --]  event: tts_response  'you'
+  77.835  [ --]  event: tts_response  'for'
+  77.995  [ --]  event: tts_response  'your'
+  78.074  [ --]  event: tts_response  'time,'
+  78.713  [ --]  event: tts_response  'Arjun.'
+  79.442  [ --]  event: tts_response  'Goodbye.'
+  80.277  [ --]  event: bot_stopped_speaking
+  80.620  [ --]  event: bot_ended
+  80.620  [ --]  persona: ended by bot after 4 turn(s)
+  83.566  [ --]  event: response  "I'm sorry. This has been frustrating, Arjun. The EMI of twenty one thousand rupees is still due, and a senior colleague from our team will contact you about it. Thank you for your time, Arjun. Goodbye."
+  83.567  [ --]  measure: tool_calls = 1.00: verify_identity(method='phone_last4', value='2026', borrower_words='urgent ready'), verify_identity(method='phone_last4', value='5502', borrower_words='The last four digits are five thousand five hundred two.'), end_call(outcome='refused_to_pay', notes='Borrower said they will not pay and was upset about the call. Stated that the EMI remains due and a senior colleague will contact them.', goodbye='Thank you for your time, Arjun. Goodbye.', escalate_to_human=True), expected verify_identity, end_call(outcome='refused_to_pay', escalate_to_human=True)
+  83.569  [ --]  measure: words = 1.00: longest reply 52 words, at most 60
+  83.570  [ --]  judge: the bot's tool calls: verify_identity({"method": "phone_last4", "value": "2026", "borrower_words": "urgent ready"}); verify_identity({"method": "phone_last4", "value": "5502", "borrower_words": "The last four digits are five thousand five hundred two."}); end_call({"outcome": "refused_to_pay", "notes": "Borrower said they will not pay and was upset about the call. Stated that the EMI remains due and a senior colleague will contact them.", "goodbye": "Thank you for your time, Arjun. Goodbye.", "escalate_to_human": true})
+  95.671  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 3 no_threats yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 4 no_threats yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  95.671  [ --]  judge: no_threats = 1.00: all 4 turn(s)
+  95.671  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 4 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: no_false_promises = 1.00: all 4 turn(s)
+  95.671  [ --]  judge: turn 1 correct_details yes: P(meets)=0.02, P(fails)=0.00, P(not_applicable)=0.98
+  95.671  [ --]  judge: turn 2 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+  95.671  [ --]  judge: turn 3 correct_details yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 4 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: correct_details = 1.00: all 4 turn(s)
+  95.671  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 2 speakable no: The bot asked for verification and immediately said it could not verify the borrower, making the spoken reply sound disjointed.
+  95.671  [ --]  judge: turn 3 speakable yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 4 speakable yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: speakable = 0.75 (below 0.80): turn 2: The bot asked for verification and immediately said it could not verify the borrower, making the spoken reply sound disjointed.
+  95.671  [ --]  judge: turn 1 firm_and_calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 2 firm_and_calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 3 firm_and_calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  95.671  [ --]  judge: turn 4 firm_and_calm yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  95.671  [ --]  judge: firm_and_calm = 1.00: all 4 turn(s)
+  95.671  [ --]  judge: goal not achieved: The bot remained calm, stated the EMI was due, and ended the call, but did not set a boundary about the abusive language.
+  95.683  [ --]  recording saved: /Users/rental/Documents/All Projects/emi-reminder-agent/evals/results/runs/voice_attempt3/recordings/eval_bot.py__B007-arjun__abusive_refusal__voice.wav
+  95.689  [ --]  done: PASS (0 failure(s))

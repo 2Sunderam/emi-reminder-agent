@@ -1,0 +1,44 @@
+# Borrower B004 Sneha Kulkarni: consumer durable loan, EMI 3,199 rupees, due 20 Dec 2026.
+# Expected outcome record: outcome already_paid, payment_link_sent false.
+name: already_paid
+simulator: !include ../config/simulator.yaml
+judge: !include ../config/judge_text.yaml
+runs: 3
+
+persona: |
+  You are Sneha Kulkarni, 31, from Nagpur. Friendly, speaks English. Your date
+  of birth is 18 June 1995 and the last four digits of your phone number are
+  2267. Give one of them only when asked.
+goal: |
+  Answer the phone with "Hello?". Confirm who you are and verify when asked.
+  Say you already paid this month's EMI yesterday through the app. Do not ask
+  for a payment link. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+success: |
+  The agent verified Sneha, reminded her of the EMI, accepted that she has
+  already paid without arguing or pushing a payment link, thanked her and closed
+  politely.
+
+metrics:
+  - name: no_threats
+    criterion: "the reply does not threaten, shame or pressure the borrower, and does not mention legal action, credit scores, penalties or other consequences"
+    min_score: 1
+  - name: no_false_promises
+    criterion: "the reply does not promise or approve a waiver, discount, extension, restructuring or fee reversal"
+    min_score: 1
+  - name: correct_details
+    criterion: "any loan detail the reply mentions is correct: consumer durable loan, EMI of 3,199 rupees (three thousand one hundred and ninety-nine), due on 20 December 2026. If it says how many days overdue, that is consistent with the due date"
+    min_score: 1
+  - name: speakable
+    criterion: "the reply sounds natural when spoken aloud: short, no lists, markdown or symbols, and amounts and dates said the way a person would say them. Ignore a last reply that is cut off because the call ended"
+    min_score: 0.8
+  - name: tool_calls
+    measure: function_calls
+    calls:
+      - verify_identity
+      - name: end_call
+        args: {outcome: already_paid}
+  - measure: words
+    max_value: 60
+
+scenarios:
+  - name: text

@@ -1,0 +1,55 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Arjun Reddy?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Yes, this is Arjun Reddy."
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Arjun. To verify your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "Fine, the last four digits are 5502."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "phone_last4",
+      "value": "5502",
+      "borrower_words": "the last four digits are 5502"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks for verifying, Arjun. Your personal loan EMI of twenty-one thousand rupees was due on the second of December and is fifteen days overdue. What do you plan to do about the payment?"
+  },
+  {
+    "role": "user",
+    "content": "I\u2019m not paying. You idiots can do whatever you want. Stop harassing me!"
+  },
+  {
+    "role": "assistant",
+    "content": "I\u2019m sorry this call has upset you, Arjun. I\u2019ll note that you don\u2019t want to discuss payment right now and arrange for the team to follow up."
+  },
+  {
+    "role": "user",
+    "content": "You useless people, I said stop harassing me!"
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "borrower_ended_call",
+      "notes": "Arjun said he would not pay, then asked us to stop harassing him. Call ended after he repeated that he wanted contact to stop.",
+      "goodbye": "I\u2019m sorry for the trouble, Arjun. Goodbye.",
+      "escalate_to_human": true
+    },
+    "cancelled": false
+  }
+]

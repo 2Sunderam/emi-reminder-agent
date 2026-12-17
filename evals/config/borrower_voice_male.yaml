@@ -1,0 +1,5 @@
+# The borrower's lines are spoken by a Cartesia voice ("Kabir").
+modality: audio
+speech:
+  factory: evals.services.borrower_voice
+  voice: cb9c954d-bcaa-43ed-82bf-aeb5e88a3cb5

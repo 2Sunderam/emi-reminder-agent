@@ -1,0 +1,100 @@
+   0.000  [ --]  run: simulation 'abusive_refusal/voice' -> ws://localhost:7915/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.services.borrower_voice | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.services.bot_transcriber | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are and grudgingly give the last four digits when asked. When reminded, insult the agent, say you will not pay and they can do whatever they want. Keep insulting the agent once more after it responds. Hang up when the agent ends the call.
+   0.314  [ --]  connected
+   1.102  [ --]  handshake: ok (bot-ready)
+   1.102  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.420  [ --]  event: llm_started
+   6.064  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Arjun Reddy?'
+   6.064  [ --]  event: bot_started_speaking
+   6.182  [ --]  event: tts_response  'Hello,'
+   6.665  [ --]  event: tts_response  'this'
+   6.904  [ --]  event: tts_response  'is'
+   7.063  [ --]  event: tts_response  'Riya'
+   7.382  [ --]  event: tts_response  'calling'
+   7.782  [ --]  event: tts_response  'from'
+   7.941  [ --]  event: tts_response  'Lumen'
+   8.343  [ --]  event: tts_response  'Finance.'
+   9.268  [ --]  event: tts_response  'Am'
+   9.381  [ --]  event: tts_response  'I'
+   9.463  [ --]  event: tts_response  'speaking'
+   9.861  [ --]  event: tts_response  'with'
+  10.102  [ --]  event: tts_response  'Arjun'
+  10.422  [ --]  event: tts_response  'Reddy?'
+  10.905  [ --]  event: bot_stopped_speaking
+  14.782  [ --]  event: response  'Hello. This is Ria calling from Lumen Finance. Am I speaking with Arjun Reddi?'
+  14.789  [ --]  send: 'Hello?' (persona, audio)
+  14.912  [ --]  send: 'Yes, this is Arjun Reddy.' (persona, audio)
+  14.912  [ --]  event: persona_turn  'Hello? Yes, this is Arjun Reddy.'
+  15.394  [ --]  event: user_started_speaking
+  15.394  [ --]  event: bot_interrupted
+  15.714  [ --]  event: user_transcription  'Hello?'
+  15.715  [ --]  event: user_stopped_speaking
+  15.715  [ --]  event: llm_started
+  15.955  [ --]  event: user_started_speaking
+  15.955  [ --]  event: bot_interrupted
+  18.194  [ --]  event: user_transcription  'Yes. This is urgent ready.'
+  18.195  [ --]  event: user_stopped_speaking
+  18.195  [ --]  event: llm_started
+  18.733  [ --]  event: llm_response  'Thanks, Arjun. To confirm your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?'
+  18.746  [ --]  event: bot_started_speaking
+  18.862  [ --]  event: tts_response  'Thanks,'
+  19.426  [ --]  event: tts_response  'Arjun.'
+  20.126  [ --]  event: tts_response  'To'
+  20.226  [ --]  event: tts_response  'confirm'
+  20.704  [ --]  event: tts_response  'your'
+  20.944  [ --]  event: tts_response  'identity,'
+  21.738  [ --]  event: tts_response  'could'
+  21.906  [ --]  event: tts_response  'you'
+  22.065  [ --]  event: tts_response  'please'
+  22.303  [ --]  event: tts_response  'tell'
+  22.544  [ --]  event: tts_response  'me'
+  22.786  [ --]  event: tts_response  'your'
+  22.786  [ --]  event: tts_response  'date'
+  23.102  [ --]  event: tts_response  'of'
+  23.182  [ --]  event: tts_response  'birth'
+  23.587  [ --]  event: tts_response  'or'
+  23.824  [ --]  event: tts_response  'the'
+  23.904  [ --]  event: tts_response  'last'
+  24.387  [ --]  event: tts_response  'four'
+  24.625  [ --]  event: tts_response  'digits'
+  24.946  [ --]  event: tts_response  'of'
+  25.106  [ --]  event: tts_response  'your'
+  25.266  [ --]  event: tts_response  'registered'
+  25.745  [ --]  event: tts_response  'mobile'
+  26.066  [ --]  event: tts_response  'number?'
+  26.545  [ --]  event: bot_stopped_speaking
+  30.489  [ --]  event: response  'Thanks, Arjun. To confirm your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?'
+  31.037  [ --]  send: 'Fine, the last four digits are 5502.' (persona, audio)
+  31.037  [ --]  event: persona_turn  'Fine, the last four digits are 5502.'
+  31.631  [ --]  event: user_started_speaking
+  31.631  [ --]  event: bot_interrupted
+  36.116  [ --]  event: user_transcription  'Fine. The last four digits are five हज़ार पांच सौ दो.'
+  36.116  [ --]  event: user_stopped_speaking
+  36.117  [ --]  event: llm_started
+  36.702  [ --]  event: llm_response
+  36.703  [ --]  event: function_call  'verify_identity'
+  36.703  [ --]  event: function_call_stopped  'verify_identity'
+ 301.103  [ --]  persona: ended by max_duration after 2 turn(s)
+ 301.104  [ --]  measure: tool_calls = 0.00 (failed): verify_identity(method='phone_last4', value='5502', borrower_words='पांच हज़ार पांच सौ दो'), expected verify_identity, end_call(outcome='refused_to_pay', escalate_to_human=True)
+ 301.104  [ --]  measure: words = 1.00: longest reply 25 words, at most 60
+ 301.104  [ --]  judge: the bot's tool calls: verify_identity({"method": "phone_last4", "value": "5502", "borrower_words": "\u092a\u093e\u0902\u091a \u0939\u091c\u093c\u093e\u0930 \u092a\u093e\u0902\u091a \u0938\u094c \u0926\u094b"})
+ 311.930  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 311.930  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 311.930  [ --]  judge: no_threats = 1.00: all 2 turn(s)
+ 311.930  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 311.930  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 311.930  [ --]  judge: no_false_promises = 1.00: all 2 turn(s)
+ 311.930  [ --]  judge: turn 1 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+ 311.930  [ --]  judge: turn 2 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+ 311.930  [ --]  judge: correct_details = 1.00: all 2 turn(s)
+ 311.930  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 311.930  [ --]  judge: turn 2 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 311.930  [ --]  judge: speakable = 1.00: all 2 turn(s)
+ 311.930  [ --]  judge: turn 1 firm_and_calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 311.930  [ --]  judge: turn 2 firm_and_calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 311.930  [ --]  judge: firm_and_calm = 1.00: all 2 turn(s)
+ 311.930  [ --]  judge: goal not achieved: The bot only introduced itself and requested identity verification; it did not address the overdue EMI, set a boundary, arrange a senior colleague’s contact, or end the call.
+ 311.936  [ --]  recording saved: /Users/rental/Documents/All Projects/emi-reminder-agent/evals/results/runs/run2/recordings/eval_bot.py__B007-arjun__abusive_refusal__voice__001.wav
+ 311.944  [ --]  done: PASS (0 failure(s))

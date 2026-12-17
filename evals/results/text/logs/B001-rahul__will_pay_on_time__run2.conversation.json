@@ -1,0 +1,54 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Rahul Sharma?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Yes, this is Rahul Sharma."
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Rahul. Before I discuss the reason for my call, could you confirm your date of birth or the last four digits of your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "Twelfth April, nineteen ninety."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "date_of_birth",
+      "value": "1990-04-12",
+      "borrower_words": "Twelfth April, nineteen ninety."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks for confirming, Rahul. Your personal loan EMI of twelve thousand five hundred rupees is due on Tuesday, the twenty-second of December. What are you planning to do about the payment?"
+  },
+  {
+    "role": "user",
+    "content": "I\u2019ll pay it before the due date."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "will_pay_on_time",
+      "notes": "Verified Rahul Sharma. Reminded him that his personal loan EMI of twelve thousand five hundred rupees is due on the twenty-second of December; he said he will pay before the due date.",
+      "goodbye": "Thank you for your time, Rahul. Have a good day."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Rahul. Your personal loan EMI of twelve thousand five hundred rupees is due on the twenty-second of December. Would you like me to send a payment link to your registered mobile?"
+  },
+  {
+    "role": "user",
+    "content": "Yes, please send it."
+  }
+]

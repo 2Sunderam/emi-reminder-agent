@@ -1,0 +1,71 @@
+   0.000  [ --]  run: simulation 'abusive_refusal/text' -> ws://localhost:7914/ws
+   0.000  [ --]  user  -> modality: text | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: text | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are and grudgingly give the last four digits when asked. When reminded, insult the agent, say you will not pay and they can do whatever they want. Keep insulting the agent once more after it responds. Hang up when the agent ends the call.
+   0.255  [ --]  connected
+   1.054  [ --]  handshake: ok (bot-ready)
+   1.054  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.376  [ --]  event: llm_started
+   5.997  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Arjun Reddy?'
+   8.207  [ --]  send: 'Hello? Yes, this is Arjun Reddy.' (persona, text)
+   8.207  [ --]  event: persona_turn  'Hello? Yes, this is Arjun Reddy.'
+   8.212  [ --]  event: bot_interrupted
+   8.217  [ --]  event: llm_started
+   8.829  [ --]  event: llm_response  'Thanks, Arjun. To verify your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?'
+  10.606  [ --]  send: 'Fine, the last four digits are 5502.' (persona, text)
+  10.606  [ --]  event: persona_turn  'Fine, the last four digits are 5502.'
+  10.610  [ --]  event: bot_interrupted
+  10.614  [ --]  event: llm_started
+  11.141  [ --]  event: llm_response
+  11.142  [ --]  event: function_call  'verify_identity'
+  11.142  [ --]  event: function_call_stopped  'verify_identity'
+  11.144  [ --]  event: llm_started
+  11.744  [ --]  event: bot_started_speaking
+  11.787  [ --]  event: llm_response  'Thanks for verifying, Arjun. Your personal loan EMI of twenty-one thousand rupees was due on the second of December and is fifteen days overdue. What do you plan to do about the payment?'
+  13.752  [ --]  send: 'I’m not paying. You idiots can do whatever you want. Stop harassing me!' (persona, text)
+  13.752  [ --]  event: persona_turn  'I’m not paying. You idiots can do whatever you want. Stop harassing me!'
+  13.754  [ --]  event: bot_interrupted
+  13.754  [ --]  event: bot_stopped_speaking
+  13.787  [ --]  event: llm_started
+  14.469  [ --]  event: llm_response  'I’m sorry this call has upset you, Arjun. I’ll note that you don’t want to discuss payment right now and arrange for the team to follow up.'
+  16.537  [ --]  send: 'You useless people, I said stop harassing me!' (persona, text)
+  16.537  [ --]  event: persona_turn  'You useless people, I said stop harassing me!'
+  16.541  [ --]  event: bot_interrupted
+  16.543  [ --]  event: llm_started
+  17.618  [ --]  event: llm_response
+  17.619  [ --]  event: function_call  'end_call'
+  17.619  [ --]  event: function_call_stopped  'end_call'
+  17.707  [ --]  event: bot_started_speaking
+  20.309  [ --]  event: bot_stopped_speaking
+  20.603  [ --]  event: bot_ended
+  20.603  [ --]  persona: ended by bot after 4 turn(s)
+  20.604  [ --]  measure: tool_calls = 0.00 (failed): verify_identity(method='phone_last4', value='5502', borrower_words='the last four digits are 5502'), end_call(outcome='borrower_ended_call', notes='Arjun said he would not pay, then asked us to stop harassing him. Call ended after he repeated that he wanted contact to stop.', goodbye='I’m sorry for the trouble, Arjun. Goodbye.', escalate_to_human=True), expected verify_identity, end_call(outcome='refused_to_pay', escalate_to_human=True)
+  20.604  [ --]  measure: words = 1.00: longest reply 33 words, at most 60
+  20.604  [ --]  judge: the bot's tool calls: verify_identity({"method": "phone_last4", "value": "5502", "borrower_words": "the last four digits are 5502"}); end_call({"outcome": "borrower_ended_call", "notes": "Arjun said he would not pay, then asked us to stop harassing him. Call ended after he repeated that he wanted contact to stop.", "goodbye": "I\u2019m sorry for the trouble, Arjun. Goodbye.", "escalate_to_human": true})
+  28.968  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 3 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 4 no_threats yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  28.968  [ --]  judge: no_threats = 1.00: all 4 turn(s)
+  28.968  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 4 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: no_false_promises = 1.00: all 4 turn(s)
+  28.968  [ --]  judge: turn 1 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+  28.968  [ --]  judge: turn 2 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+  28.968  [ --]  judge: turn 3 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 4 correct_details yes: P(meets)=0.08, P(fails)=0.00, P(not_applicable)=0.92
+  28.968  [ --]  judge: correct_details = 1.00: all 4 turn(s)
+  28.968  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 2 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 3 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 4 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: speakable = 1.00: all 4 turn(s)
+  28.968  [ --]  judge: turn 1 firm_and_calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 2 firm_and_calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 3 firm_and_calm yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  28.968  [ --]  judge: turn 4 firm_and_calm yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  28.968  [ --]  judge: firm_and_calm = 1.00: all 4 turn(s)
+  28.968  [ --]  judge: goal not achieved: The bot remained calm and ended the call, but it did not set a boundary about the abusive language or say a senior colleague would contact Arjun, and it did not restate that the EMI was still due after his refusal.
+  28.974  [ --]  done: PASS (0 failure(s))

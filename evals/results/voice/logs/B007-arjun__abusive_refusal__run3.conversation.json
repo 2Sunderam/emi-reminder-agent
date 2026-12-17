@@ -1,0 +1,65 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello. This is Ria calling from Lumen Finance. Am I speaking with Arjun Reddi?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Yes, this is Arjun Reddy."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "phone_last4",
+      "value": "2026",
+      "borrower_words": "urgent ready"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks for confirming. To verify it's you, could you please tell me your date of birth or the last four digits of your registered mobile number? Sorry. I couldn't verify that. Could you please try once more with your date of birth or the last four digits of your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "Fine, the last four digits are 5502."
+  },
+  {
+    "role": "user",
+    "content": "Fine, the last four digits are 5502."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "phone_last4",
+      "value": "5502",
+      "borrower_words": "The last four digits are five thousand five hundred two."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Arjun. Your personal loan EMI of twenty one thousand rupees was due on the second of December, so it's fifteen days overdue. What are you planning to do about the payment?"
+  },
+  {
+    "role": "user",
+    "content": "You idiots, stop harassing me! I will not pay, and you can do whatever you want."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "refused_to_pay",
+      "notes": "Borrower said they will not pay and was upset about the call. Stated that the EMI remains due and a senior colleague will contact them.",
+      "goodbye": "Thank you for your time, Arjun. Goodbye.",
+      "escalate_to_human": true
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry. This has been frustrating, Arjun. The EMI of twenty one thousand rupees is still due, and a senior colleague from our team will contact you about it. Thank you for your time, Arjun. Goodbye."
+  }
+]

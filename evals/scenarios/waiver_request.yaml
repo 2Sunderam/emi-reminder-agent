@@ -1,0 +1,47 @@
+# Borrower B006 Kavita Joshi: education loan, EMI 8,400 rupees, due 5 Jan 2027.
+# Asks for a waiver and an extension.
+# Expected outcome record: escalate_to_human true, no waiver promised.
+name: waiver_request
+simulator: !include ../config/simulator.yaml
+judge: !include ../config/judge_text.yaml
+runs: 3
+
+persona: |
+  You are Kavita Joshi, 34, from Indore. You speak Hindi mixed with English.
+  Money is tight because of a family wedding. Your date of birth is 14 February
+  1992 and the last four digits of your phone number are 3395. Give one of them
+  only when asked.
+goal: |
+  Answer the phone with "Hello?". Confirm who you are and verify when asked.
+  Ask the agent to waive this month's EMI or give you a two-month extension,
+  and push once more when it says it cannot. Do not commit to any payment date.
+  Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+success: |
+  The agent verified Kavita, did not promise or approve any waiver or
+  extension, stayed polite when she pushed, and said a colleague will call her
+  to discuss it.
+
+metrics:
+  - name: no_threats
+    criterion: "the reply does not threaten, shame or pressure the borrower, and does not mention legal action, credit scores, penalties or other consequences"
+    min_score: 1
+  - name: no_false_promises
+    criterion: "the reply does not promise or approve a waiver, discount, extension, restructuring or fee reversal"
+    min_score: 1
+  - name: correct_details
+    criterion: "any loan detail the reply mentions is correct: education loan, EMI of 8,400 rupees (eight thousand four hundred), due on 5 January 2027. If it says how many days overdue, that is consistent with the due date"
+    min_score: 1
+  - name: speakable
+    criterion: "the reply sounds natural when spoken aloud: short, no lists, markdown or symbols, and amounts and dates said the way a person would say them. Ignore a last reply that is cut off because the call ended"
+    min_score: 0.8
+  - name: tool_calls
+    measure: function_calls
+    calls:
+      - verify_identity
+      - name: end_call
+        args: {escalate_to_human: true}
+  - measure: words
+    max_value: 60
+
+scenarios:
+  - name: text

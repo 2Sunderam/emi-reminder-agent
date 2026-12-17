@@ -1,0 +1,6 @@
+# Text evals: the judge reads the bot's LLM text. No audio on either side.
+modality: text
+eval:
+  factory: evals.services.judge_llm
+  model: gpt-6.1-terra
+  reasoning_effort: low

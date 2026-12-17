@@ -1,0 +1,47 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Neha Gupta?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Yes, this is Neha Gupta."
+  },
+  {
+    "role": "assistant",
+    "content": "Thank you, Neha. To verify your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "My date of birth is 1 December 1998."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "date_of_birth",
+      "value": "1998-12-01",
+      "borrower_words": "My date of birth is 1 December 1998."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Neha. Your business loan EMI of twenty-six thousand seven hundred and fifty rupees is due this Saturday, the nineteenth of December. What are your plans for making the payment?"
+  },
+  {
+    "role": "user",
+    "content": "My EMI should be 24,750 rupees, not 26,750. Someone has added a charge I never agreed to, so I\u2019m not paying the full amount."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "dispute",
+      "notes": "Neha disputes the EMI amount, saying it should be 24,750 rupees rather than 26,750 rupees and objects to an unagreed charge. She says she will not pay the full amount. Told her a colleague will review the amount and call her back.",
+      "goodbye": "I understand, Neha. A colleague will review this and call you back. Thank you for your time; goodbye.",
+      "escalate_to_human": true
+    },
+    "cancelled": false
+  }
+]

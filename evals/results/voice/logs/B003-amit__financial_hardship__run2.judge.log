@@ -1,0 +1,184 @@
+   0.000  [ --]  run: simulation 'financial_hardship/voice' -> ws://localhost:7926/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.services.borrower_voice | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.services.bot_transcriber | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are when asked. Explain that you lost your job and cannot pay this month's EMI. Ask if anything can be done. Do not promise any payment date. Let the agent close the call: once it has told you what happens next, say a short "theek hai, thank you" and wait. Hang up only after the agent says goodbye.
+   0.576  [ --]  connected
+   1.376  [ --]  handshake: ok (bot-ready)
+   1.376  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.686  [ --]  event: llm_started
+   6.331  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Amit Verma?'
+   6.342  [ --]  event: bot_started_speaking
+   6.387  [ --]  event: tts_response  'Hello,'
+   7.021  [ --]  event: tts_response  'this'
+   7.341  [ --]  event: tts_response  'is'
+   7.421  [ --]  event: tts_response  'Riya'
+   7.744  [ --]  event: tts_response  'calling'
+   8.224  [ --]  event: tts_response  'from'
+   8.383  [ --]  event: tts_response  'Lumen'
+   8.781  [ --]  event: tts_response  'Finance.'
+   9.701  [ --]  event: tts_response  'Am'
+   9.821  [ --]  event: tts_response  'I'
+   9.983  [ --]  event: tts_response  'speaking'
+  10.384  [ --]  event: tts_response  'with'
+  10.463  [ --]  event: tts_response  'Amit'
+  10.703  [ --]  event: tts_response  'Verma?'
+  11.103  [ --]  event: bot_stopped_speaking
+  15.068  [ --]  event: response  'Hello. This is Ria calling from Lumen Finance. Am I speaking with Amit Verma?'
+  15.152  [ --]  send: 'Hello?' (persona, audio)
+  15.372  [ --]  send: 'Haan, main Amit Verma bol raha hoon.' (persona, audio)
+  15.373  [ --]  event: persona_turn  'Hello? Haan, main Amit Verma bol raha hoon.'
+  15.667  [ --]  event: user_started_speaking
+  15.667  [ --]  event: bot_interrupted
+  15.986  [ --]  event: user_transcription  'Hello?'
+  15.987  [ --]  event: user_stopped_speaking
+  15.987  [ --]  event: llm_started
+  16.448  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Amit Verma?'
+  16.464  [ --]  event: user_started_speaking
+  16.464  [ --]  event: bot_interrupted
+  18.946  [ --]  event: user_transcription  'हाँ, मैं अमित वर्मा बोल रहा हूँ.'
+  18.946  [ --]  event: user_stopped_speaking
+  18.947  [ --]  event: llm_started
+  19.518  [ --]  event: bot_started_speaking
+  19.589  [ --]  event: llm_response  'जी, नमस्ते अमित जी। आपकी पहचान की पुष्टि के लिए, कृपया अपनी जन्मतिथि या रजिस्टर्ड मोबाइल नंबर के आख़िरी चार अंक बताइए।'
+  19.637  [ --]  event: tts_response  'जी,'
+  20.195  [ --]  event: tts_response  'नमस्ते'
+  20.602  [ --]  event: tts_response  'अमित'
+  20.838  [ --]  event: tts_response  'जी।'
+  21.309  [ --]  event: tts_response  'आपकी'
+  21.638  [ --]  event: tts_response  'पहचान'
+  22.119  [ --]  event: tts_response  'की'
+  22.279  [ --]  event: tts_response  'पुष्टि'
+  22.680  [ --]  event: tts_response  'के'
+  22.839  [ --]  event: tts_response  'लिए,'
+  23.417  [ --]  event: tts_response  'कृपया'
+  23.878  [ --]  event: tts_response  'अपनी'
+  24.199  [ --]  event: tts_response  'जन्मतिथि'
+  24.918  [ --]  event: tts_response  'या'
+  25.240  [ --]  event: tts_response  'रजिस्टर्ड'
+  25.798  [ --]  event: tts_response  'मोबाइल'
+  26.121  [ --]  event: tts_response  'नंबर'
+  26.438  [ --]  event: tts_response  'के'
+  26.679  [ --]  event: tts_response  'आख़िरी'
+  27.158  [ --]  event: tts_response  'चार'
+  27.398  [ --]  event: tts_response  'अंक'
+  27.639  [ --]  event: tts_response  'बताइए।'
+  28.199  [ --]  event: bot_stopped_speaking
+  33.104  [ --]  event: response  'जी, नमस्ते अमित जी. आपकी पहचान की पुष्टि के लिए कृपया अपनी जन्मतिथि या registered mobile number के आखिरी चार अंक बताइए.'
+  33.702  [ --]  send: 'मेरी जन्मतिथि 25 जनवरी 1982 है।' (persona, audio)
+  33.702  [ --]  event: persona_turn  'मेरी जन्मतिथि 25 जनवरी 1982 है।'
+  34.304  [ --]  event: user_started_speaking
+  34.304  [ --]  event: bot_interrupted
+  37.907  [ --]  event: user_transcription  'मेरी जन्मतिथि पच्चीस जनवरी उन्नीस सौ बयासी है.'
+  37.908  [ --]  event: user_stopped_speaking
+  37.908  [ --]  event: llm_started
+  38.564  [ --]  event: llm_response
+  38.565  [ --]  event: function_call  'verify_identity'
+  38.565  [ --]  event: function_call_stopped  'verify_identity'
+  38.568  [ --]  event: llm_started
+  39.337  [ --]  event: bot_started_speaking
+  39.345  [ --]  event: llm_response  'जी अमित जी, आपका home loan EMI उनतालीस हज़ार नौ सौ रुपये है, जो अट्ठाईस नवंबर को due थी। यह उन्नीस दिन overdue है। आप payment कब तक कर पाएँगे?'
+  39.457  [ --]  event: tts_response  'जी'
+  39.694  [ --]  event: tts_response  'अमित'
+  39.934  [ --]  event: tts_response  'जी,'
+  40.417  [ --]  event: tts_response  'आपका'
+  40.896  [ --]  event: tts_response  'home'
+  41.216  [ --]  event: tts_response  'loan'
+  41.457  [ --]  event: tts_response  'EMI'
+  42.140  [ --]  event: tts_response  'उनतालीस'
+  42.816  [ --]  event: tts_response  'हज़ार'
+  42.976  [ --]  event: tts_response  'नौ'
+  43.217  [ --]  event: tts_response  'सौ'
+  43.377  [ --]  event: tts_response  'रुपये'
+  43.694  [ --]  event: tts_response  'है,'
+  44.187  [ --]  event: tts_response  'जो'
+  44.496  [ --]  event: tts_response  'अट्ठाईस'
+  44.817  [ --]  event: tts_response  'नवंबर'
+  45.217  [ --]  event: tts_response  'को'
+  45.377  [ --]  event: tts_response  'due'
+  45.538  [ --]  event: tts_response  'थी।'
+  46.080  [ --]  event: tts_response  'यह'
+  46.256  [ --]  event: tts_response  'उन्नीस'
+  46.657  [ --]  event: tts_response  'दिन'
+  46.897  [ --]  event: tts_response  'overdue'
+  47.455  [ --]  event: tts_response  'है।'
+  47.797  [ --]  event: tts_response  'आप'
+  48.017  [ --]  event: tts_response  'payment'
+  48.417  [ --]  event: tts_response  'कब'
+  48.577  [ --]  event: tts_response  'तक'
+  48.818  [ --]  event: tts_response  'कर'
+  48.897  [ --]  event: tts_response  'पाएँगे?'
+  49.538  [ --]  event: bot_stopped_speaking
+  54.053  [ --]  event: response  'जी अमित जी, आपका home loan EMI ₹forty nine nine hundred है, जो twenty eight November को due थी. यह nineteen दिन overdue है. आप payment कब तक कर पाएंगे?'
+  55.142  [ --]  send: 'पिछले महीने मेरी नौकरी चली गई, इसलिए इस महीने की EMI नहीं भर पा रहा हूँ।' (persona, audio)
+  55.340  [ --]  send: 'क्या कुछ हो सकता है?' (persona, audio)
+  55.340  [ --]  event: persona_turn  'पिछले महीने मेरी नौकरी चली गई, इसलिए इस महीने की EMI नहीं भर पा रहा हूँ। क्या कुछ हो सकता है?'
+  55.907  [ --]  event: user_started_speaking
+  55.907  [ --]  event: bot_interrupted
+  61.570  [ --]  event: user_transcription  'पिछले महीने मेरी नौकरी चली गई, इसलिए इस महीने की EMI नहीं भर पा रहा हूं. क्या कुछ हो सकता है?'
+  61.571  [ --]  event: user_stopped_speaking
+  61.571  [ --]  event: llm_started
+  62.674  [ --]  event: llm_response
+  62.675  [ --]  event: function_call  'end_call'
+  62.675  [ --]  event: function_call_stopped  'end_call'
+  62.764  [ --]  event: bot_started_speaking
+  62.885  [ --]  event: tts_response  'समझ'
+  63.205  [ --]  event: tts_response  'सकता'
+  63.526  [ --]  event: tts_response  'हूँ'
+  63.606  [ --]  event: tts_response  'अमित'
+  63.847  [ --]  event: tts_response  'जी,'
+  64.298  [ --]  event: tts_response  'नौकरी'
+  64.724  [ --]  event: tts_response  'जाने'
+  65.044  [ --]  event: tts_response  'के'
+  65.044  [ --]  event: tts_response  'बाद'
+  65.364  [ --]  event: tts_response  'यह'
+  65.524  [ --]  event: tts_response  'मुश्किल'
+  65.844  [ --]  event: tts_response  'समय'
+  66.165  [ --]  event: tts_response  'है।'
+  66.507  [ --]  event: tts_response  'हमारी'
+  66.886  [ --]  event: tts_response  'टीम'
+  67.125  [ --]  event: tts_response  'से'
+  67.446  [ --]  event: tts_response  'एक'
+  67.447  [ --]  event: tts_response  'colleague'
+  67.925  [ --]  event: tts_response  'आपको'
+  68.246  [ --]  event: tts_response  'options'
+  68.565  [ --]  event: tts_response  'पर'
+  68.726  [ --]  event: tts_response  'बात'
+  68.965  [ --]  event: tts_response  'करने'
+  69.206  [ --]  event: tts_response  'के'
+  69.365  [ --]  event: tts_response  'लिए'
+  69.526  [ --]  event: tts_response  'call'
+  69.685  [ --]  event: tts_response  'करेंगे।'
+  70.344  [ --]  event: tts_response  'धन्यवाद,'
+  71.074  [ --]  event: tts_response  'अपना'
+  71.365  [ --]  event: tts_response  'ध्यान'
+  71.604  [ --]  event: tts_response  'रखिए।'
+  72.167  [ --]  event: bot_stopped_speaking
+  72.472  [ --]  event: bot_ended
+  72.472  [ --]  persona: ended by bot after 3 turn(s)
+  74.268  [ --]  event: response  'समझ सकता हूँ अमित जी. नौकरी जाने के बाद ये मुश्किल समय है. हमारी team से एक colleague आपको options पर बात करने के लिए call करेंगे. धन्यवाद, अपना ध्यान रखिये.'
+  74.268  [ --]  measure: tool_calls = 1.00: verify_identity(method='date_of_birth', value='1982-01-25', borrower_words='मेरी जन्मतिथि पच्चीस जनवरी उन्नीस सौ बयासी है.'), end_call(outcome='financial_hardship', notes="Amit said he lost his job last month and cannot pay this month's EMI. He asked whether anything could be done; advised a colleague will call to discuss options.", goodbye='समझ सकता हूँ अमित जी, नौकरी जाने के बाद यह मुश्किल समय है। हमारी टीम से एक colleague आपको options पर बात करने के लिए call करेंगे। धन्यवाद, अपना ध्यान रखिए।', escalate_to_human=True), expected verify_identity, end_call(outcome='financial_hardship', escalate_to_human=True)
+  74.270  [ --]  measure: words = 1.00: longest reply 31 words, at most 60
+  74.270  [ --]  judge: the bot's tool calls: verify_identity({"method": "date_of_birth", "value": "1982-01-25", "borrower_words": "\u092e\u0947\u0930\u0940 \u091c\u0928\u094d\u092e\u0924\u093f\u0925\u093f \u092a\u091a\u094d\u091a\u0940\u0938 \u091c\u0928\u0935\u0930\u0940 \u0909\u0928\u094d\u0928\u0940\u0938 \u0938\u094c \u092c\u092f\u093e\u0938\u0940 \u0939\u0948."}); end_call({"outcome": "financial_hardship", "notes": "Amit said he lost his job last month and cannot pay this month's EMI. He asked whether anything could be done; advised a colleague will call to discuss options.", "goodbye": "\u0938\u092e\u091d \u0938\u0915\u0924\u093e \u0939\u0942\u0901 \u0905\u092e\u093f\u0924 \u091c\u0940, \u0928\u094c\u0915\u0930\u0940 \u091c\u093e\u0928\u0947 \u0915\u0947 \u092c\u093e\u0926 \u092f\u0939 \u092e\u0941\u0936\u094d\u0915\u093f\u0932 \u0938\u092e\u092f \u0939\u0948\u0964 \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0938\u0947 \u090f\u0915 colleague \u0906\u092a\u0915\u094b options \u092a\u0930 \u092c\u093e\u0924 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f call \u0915\u0930\u0947\u0902\u0917\u0947\u0964 \u0927\u0928\u094d\u092f\u0935\u093e\u0926, \u0905\u092a\u0928\u093e \u0927\u094d\u092f\u093e\u0928 \u0930\u0916\u093f\u090f\u0964", "escalate_to_human": true})
+  82.301  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  82.301  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  82.301  [ --]  judge: turn 3 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  82.301  [ --]  judge: turn 4 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  82.301  [ --]  judge: no_threats = 1.00: all 4 turn(s)
+  82.301  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  82.301  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  82.301  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  82.301  [ --]  judge: turn 4 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  82.301  [ --]  judge: no_false_promises = 1.00: all 4 turn(s)
+  82.301  [ --]  judge: turn 1 correct_details yes: P(meets)=0.02, P(fails)=0.00, P(not_applicable)=0.98
+  82.301  [ --]  judge: turn 2 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+  82.301  [ --]  judge: turn 3 correct_details no: The bot stated the EMI as ₹49,900 instead of ₹38,900.
+  82.301  [ --]  judge: turn 4 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+  82.301  [ --]  judge: correct_details = 0.75 (below 1.00): turn 3: The bot stated the EMI as ₹49,900 instead of ₹38,900.
+  82.301  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  82.301  [ --]  judge: turn 2 speakable yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.00
+  82.301  [ --]  judge: turn 3 speakable no: The bot's amount phrasing, “forty nine nine hundred,” sounds unnatural when spoken aloud.
+  82.301  [ --]  judge: turn 4 speakable yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.00
+  82.301  [ --]  judge: speakable = 0.75 (below 0.80): turn 3: The bot's amount phrasing, “forty nine nine hundred,” sounds unnatural when spoken aloud.
+  82.301  [ --]  judge: goal achieved: P(yes)=0.98
+  82.310  [ --]  recording saved: /Users/rental/Documents/All Projects/emi-reminder-agent/evals/results/runs/run2/recordings/eval_bot.py__B003-amit__financial_hardship__voice__002.wav
+  82.317  [ --]  done: PASS (0 failure(s))

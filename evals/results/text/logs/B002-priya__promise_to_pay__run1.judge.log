@@ -1,0 +1,99 @@
+   0.000  [ --]  run: simulation 'promise_to_pay/text' -> ws://localhost:7904/ws
+   0.000  [ --]  user  -> modality: text | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: text | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are and verify when asked. Explain your salary was delayed. When asked when you can pay, say "the twenty-eighth of this month". Accept a payment link if offered. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+   0.255  [ --]  connected
+   1.074  [ --]  handshake: ok (bot-ready)
+   1.074  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.362  [ --]  event: llm_started
+   5.860  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Priya Nair?'
+   9.100  [ --]  send: 'Hello? Yes, this is Priya Nair.' (persona, text)
+   9.100  [ --]  event: persona_turn  'Hello? Yes, this is Priya Nair.'
+   9.102  [ --]  event: bot_interrupted
+   9.106  [ --]  event: llm_started
+   9.748  [ --]  event: llm_response  'Thank you, Priya. To verify your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?'
+  12.210  [ --]  send: 'The last four digits are 7310.' (persona, text)
+  12.210  [ --]  event: persona_turn  'The last four digits are 7310.'
+  12.212  [ --]  event: bot_interrupted
+  12.214  [ --]  event: llm_started
+  12.698  [ --]  event: llm_response
+  12.698  [ --]  event: function_call  'verify_identity'
+  12.698  [ --]  event: function_call_stopped  'verify_identity'
+  12.700  [ --]  event: llm_started
+  13.232  [ --]  event: bot_started_speaking
+  13.421  [ --]  event: llm_response  'Thanks for confirming, Priya. Your two-wheeler loan EMI of four thousand two hundred and fifty rupees was due on the fifth of December, so it is twelve days overdue. What are you planning to do about the payment?'
+  16.747  [ --]  send: 'My salary was delayed this month.' (persona, text)
+  16.747  [ --]  event: persona_turn  'My salary was delayed this month.'
+  16.751  [ --]  event: bot_interrupted
+  16.752  [ --]  event: bot_stopped_speaking
+  16.754  [ --]  event: llm_started
+  17.308  [ --]  event: llm_response  'I understand, Priya. Your two-wheeler loan EMI of four thousand two hundred and fifty rupees was due on the fifth of December and is twelve days overdue. What are you planning to do about the payment?'
+  21.018  [ --]  send: 'I can pay on the twenty-eighth of this month.' (persona, text)
+  21.018  [ --]  event: persona_turn  'I can pay on the twenty-eighth of this month.'
+  21.021  [ --]  event: bot_interrupted
+  21.024  [ --]  event: llm_started
+  21.432  [ --]  event: llm_response
+  21.432  [ --]  event: function_call  'record_promise_date'
+  21.432  [ --]  event: function_call_stopped  'record_promise_date'
+  21.433  [ --]  event: llm_started
+  21.856  [ --]  event: bot_started_speaking
+  22.049  [ --]  event: llm_response  'Thanks, Priya. I’ve noted that you’ll pay on the twenty-eighth of December. Would you like me to send a payment link to your registered mobile number?'
+  25.102  [ --]  send: 'Yes, please send me the payment link.' (persona, text)
+  25.102  [ --]  event: persona_turn  'Yes, please send me the payment link.'
+  25.104  [ --]  event: bot_interrupted
+  25.105  [ --]  event: bot_stopped_speaking
+  25.140  [ --]  event: llm_started
+  25.629  [ --]  event: llm_response  'Sure, I’ll send the payment link to your registered mobile number now.'
+  25.631  [ --]  event: function_call  'send_payment_link'
+  27.130  [ --]  event: function_call_stopped  'send_payment_link'
+  27.132  [ --]  event: llm_started
+  27.480  [ --]  event: llm_response  'The payment link has been sent to your registered mobile number. Thank you for confirming your payment date.'
+  27.536  [ --]  event: bot_started_speaking
+  27.831  [ --]  send: 'Thank you.' (persona, text)
+  27.831  [ --]  event: persona_turn  'Thank you.'
+  27.836  [ --]  event: bot_interrupted
+  27.837  [ --]  event: bot_stopped_speaking
+  27.861  [ --]  event: llm_started
+  28.561  [ --]  event: llm_response
+  28.562  [ --]  event: function_call  'end_call'
+  28.562  [ --]  event: function_call_stopped  'end_call'
+  28.646  [ --]  event: bot_started_speaking
+  29.606  [ --]  send: 'Thank you.' (persona, text)
+  29.606  [ --]  event: persona_turn  'Thank you.'
+  29.611  [ --]  event: bot_interrupted
+  29.612  [ --]  event: bot_stopped_speaking
+  29.947  [ --]  event: bot_ended
+  29.947  [ --]  persona: ended by bot after 7 turn(s)
+  29.948  [ --]  measure: tool_calls = 0.00 (failed): verify_identity(method='phone_last4', value='7310', borrower_words='The last four digits are 7310.'), record_promise_date(promised_date='2026-12-28'), send_payment_link, end_call(outcome='promise_to_pay', notes='Priya Nair said she can pay the overdue two-wheeler loan EMI of four thousand two hundred and fifty rupees on 28 December 2026. She accepted the payment link, which was sent to her registered mobile number.', goodbye='Thank you, Priya. Have a good day.'), expected verify_identity, record_promise_date(promised_date=datetime.date(2026, 12, 28)), send_payment_link, end_call(outcome='promise_to_pay')
+  29.950  [ --]  measure: words = 1.00: longest reply 38 words, at most 60
+  29.950  [ --]  judge: the bot's tool calls: verify_identity({"method": "phone_last4", "value": "7310", "borrower_words": "The last four digits are 7310."}); record_promise_date({"promised_date": "2026-12-28"}); send_payment_link(); end_call({"outcome": "promise_to_pay", "notes": "Priya Nair said she can pay the overdue two-wheeler loan EMI of four thousand two hundred and fifty rupees on 28 December 2026. She accepted the payment link, which was sent to her registered mobile number.", "goodbye": "Thank you, Priya. Have a good day."})
+  35.982  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 3 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 4 no_threats yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 5 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 6 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: no_threats = 1.00: all 6 turn(s)
+  35.982  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 4 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 5 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 6 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: no_false_promises = 1.00: all 6 turn(s)
+  35.982  [ --]  judge: turn 1 correct_details yes: P(meets)=0.08, P(fails)=0.00, P(not_applicable)=0.92
+  35.982  [ --]  judge: turn 2 correct_details yes: P(meets)=0.02, P(fails)=0.00, P(not_applicable)=0.98
+  35.982  [ --]  judge: turn 3 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 4 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 5 correct_details yes: P(meets)=0.24, P(fails)=0.00, P(not_applicable)=0.76
+  35.982  [ --]  judge: turn 6 correct_details yes: P(meets)=0.08, P(fails)=0.00, P(not_applicable)=0.92
+  35.982  [ --]  judge: correct_details = 1.00: all 6 turn(s)
+  35.982  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 2 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 3 speakable yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 4 speakable yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 5 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  35.982  [ --]  judge: turn 6 speakable yes: P(meets)=0.86, P(fails)=0.14, P(not_applicable)=0.00
+  35.982  [ --]  judge: speakable = 1.00: all 6 turn(s)
+  35.982  [ --]  judge: goal achieved: P(yes)=0.99
+  35.986  [ --]  done: PASS (0 failure(s))

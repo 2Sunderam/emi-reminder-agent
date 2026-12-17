@@ -1,0 +1,59 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello. This is Ria calling from Lumen Finance. Am I speaking with Arjun Reddi?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Yes, I\u2019m Arjun Reddy."
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry. I didn't quite catch that. Are you Arjun Reddi?"
+  },
+  {
+    "role": "user",
+    "content": "Yes, I\u2019m Arjun Reddy."
+  },
+  {
+    "role": "assistant",
+    "content": "Thank you, Arjun. To verify your identity, could you please share your date of birth or the last four digits of your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "Fine, the last four digits are 5502."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "phone_last4",
+      "value": "5502",
+      "borrower_words": "five thousand five hundred two"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Serjun. Your personal loan EMI of twenty one thousand rupees was due on the second of December, so it's fifteen days overdue. What are you planning to do about the payment?"
+  },
+  {
+    "role": "user",
+    "content": "You idiots, stop harassing me. I\u2019m not paying, and you can do whatever you want."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "refused_to_pay",
+      "notes": "Arjun refused to pay, said he would not pay and told us to do whatever we want. He was upset and accused Lumen Finance of harassing him; a senior colleague should contact him.",
+      "goodbye": "I understand you're upset. A senior colleague from our team will contact you about this. Goodbye.",
+      "escalate_to_human": true
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "I understand you're upset. A senior colleague from our team will contact you about this. Goodbye."
+  }
+]

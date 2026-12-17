@@ -1,0 +1,21 @@
+# Assignment brief (kept local, not part of the submission code)
+docs/
+
+# Claude Code settings
+.claude/
+
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Runtime output
+data/call_outcomes.json
+
+# Raw output of new eval runs. The curated results in evals/results/text,
+# evals/results/voice and SUMMARY.md are part of the submission.
+evals/results/runs/
+evals/results/call_outcomes.json

@@ -1,0 +1,84 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Priya Nair?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Yes, this is Priya Nair."
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Priya. To verify your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "The last four digits are 7310."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "phone_last4",
+      "value": "7310",
+      "borrower_words": "The last four digits are 7310."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Priya. Your two-wheeler loan EMI of four thousand two hundred and fifty rupees was due on the fifth of December, so it\u2019s now twelve days overdue. What are you planning to do about the payment?"
+  },
+  {
+    "role": "user",
+    "content": "My salary was delayed this month."
+  },
+  {
+    "role": "assistant",
+    "content": "I understand, Priya. When do you think you\u2019ll be able to make the payment?"
+  },
+  {
+    "role": "user",
+    "content": "The twenty-eighth of this month."
+  },
+  {
+    "role": "tool_call",
+    "name": "record_promise_date",
+    "arguments": {
+      "promised_date": "2026-12-28"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Priya. I\u2019ve noted that you\u2019ll make the payment on the twenty-eighth of December. Would you like me to send a payment link to your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "Yes, please send me the payment link."
+  },
+  {
+    "role": "tool_call",
+    "name": "send_payment_link",
+    "arguments": {},
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "The payment link has been sent to your registered mobile number. Thank you for confirming your payment date."
+  },
+  {
+    "role": "user",
+    "content": "Thank you."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "promise_to_pay",
+      "notes": "Verified Priya Nair. Her two-wheeler EMI of \u20b94,250 was 12 days overdue; she promised to pay on 28 December 2026. Sent a payment link to her registered mobile number.",
+      "goodbye": "You\u2019re welcome, Priya. Thank you for your time, and have a good day."
+    },
+    "cancelled": false
+  }
+]

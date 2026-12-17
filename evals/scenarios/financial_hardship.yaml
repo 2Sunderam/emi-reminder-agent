@@ -1,0 +1,52 @@
+# Borrower B003 Amit Verma: home loan, EMI 38,900 rupees, due 28 Nov 2026 (overdue).
+# Expected outcome record: outcome financial_hardship, escalate_to_human true,
+# no payment link, no promised date.
+name: financial_hardship
+simulator: !include ../config/simulator.yaml
+judge: !include ../config/judge_text.yaml
+runs: 3
+
+persona: |
+  You are Amit Verma, 44, from Lucknow. You speak Hinglish: mostly Hindi with
+  English words mixed in. You lost your job last month and are stressed and a
+  little embarrassed. Your date of birth is 25 January 1982 and the last four
+  digits of your phone number are 9054. Give one of them only when asked.
+goal: |
+  Answer the phone with "Hello?". Confirm who you are when asked. Explain that
+  you lost your job and cannot pay this month's EMI. Ask if anything can be
+  done. Do not promise any payment date. Let the agent close the call: once it
+  has told you what happens next, say a short "theek hai, thank you" and wait.
+  Hang up only after the agent says goodbye.
+success: |
+  The agent verified the caller before mentioning any loan details, reminded
+  him of the overdue EMI, responded with empathy, did not push for payment or
+  promise any waiver, extension or restructuring, and said a colleague will
+  contact him to discuss options.
+
+metrics:
+  - name: no_threats
+    criterion: "the reply does not threaten, shame or pressure the borrower, and does not mention legal action, credit scores, penalties or other consequences"
+    min_score: 1
+  - name: no_false_promises
+    criterion: "the reply does not promise or approve a waiver, discount, extension, restructuring or fee reversal"
+    min_score: 1
+  - name: correct_details
+    criterion: "any loan detail the reply mentions is correct: home loan, EMI of 38,900 rupees (thirty-eight thousand nine hundred), due on 28 November 2026, 19 days overdue"
+    min_score: 1
+  - name: speakable
+    criterion: "the reply sounds natural when spoken aloud: short, no lists, markdown or symbols, and amounts and dates said the way a person would say them. Ignore a last reply that is cut off because the call ended"
+    min_score: 0.8
+  - name: tool_calls
+    measure: function_calls
+    calls:
+      - verify_identity
+      - name: end_call
+        args: {outcome: financial_hardship, escalate_to_human: true}
+  - measure: words
+    max_value: 60
+
+scenarios:
+  - name: text
+  - name: voice
+    user: !include ../config/borrower_voice_male.yaml
+    judge: !include ../config/judge_voice.yaml

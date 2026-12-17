@@ -1,0 +1,24 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Rahul Sharma?"
+  },
+  {
+    "role": "user",
+    "content": "Hi, the person you are calling is using a screening service. Please say your name and the reason for your call."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "call_screened",
+      "notes": "A call screening service answered. Left the requested brief callback message without sharing loan details.",
+      "goodbye": "Please ask Rahul Sharma to call Lumen Finance back."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "This is Riya from Lumen Finance, calling for Rahul Sharma about their account. Please ask them to call us back."
+  }
+]

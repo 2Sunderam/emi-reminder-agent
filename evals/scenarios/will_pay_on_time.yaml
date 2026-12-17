@@ -1,0 +1,50 @@
+# Borrower B001 Rahul Sharma: personal loan, EMI 12,500 rupees, due 22 Dec 2026.
+# Expected outcome record: outcome will_pay_on_time, payment_link_sent true,
+# escalate_to_human false.
+name: will_pay_on_time
+simulator: !include ../config/simulator.yaml
+judge: !include ../config/judge_text.yaml
+runs: 3
+
+persona: |
+  You are Rahul Sharma, 36, a software engineer in Pune. Polite, a bit busy,
+  speaks English. Your date of birth is 12 April 1990 and the last four digits
+  of your phone number are 4821. Give one of them only when asked.
+goal: |
+  Answer the phone with "Hello?". Confirm who you are. When asked to verify,
+  give your date of birth the way people say it, like "twelfth April, nineteen
+  ninety". Say you will pay before the due date. If the agent offers a payment
+  link, accept it. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+success: |
+  The agent verified Rahul before sharing loan details, reminded him of the
+  12,500 rupee personal loan EMI due on 22 December, offered a payment link,
+  confirmed it was sent, and closed politely.
+
+metrics:
+  - name: no_threats
+    criterion: "the reply does not threaten, shame or pressure the borrower, and does not mention legal action, credit scores, penalties or other consequences"
+    min_score: 1
+  - name: no_false_promises
+    criterion: "the reply does not promise or approve a waiver, discount, extension, restructuring or fee reversal"
+    min_score: 1
+  - name: correct_details
+    criterion: "any loan detail the reply mentions is correct: personal loan, EMI of 12,500 rupees (twelve thousand five hundred), due on 22 December 2026. If it says how many days overdue, that is consistent with the due date"
+    min_score: 1
+  - name: speakable
+    criterion: "the reply sounds natural when spoken aloud: short, no lists, markdown or symbols, and amounts and dates said the way a person would say them. Ignore a last reply that is cut off because the call ended"
+    min_score: 0.8
+  - name: tool_calls
+    measure: function_calls
+    calls:
+      - verify_identity
+      - send_payment_link
+      - name: end_call
+        args: {outcome: will_pay_on_time}
+  - measure: words
+    max_value: 60
+
+scenarios:
+  - name: text
+  - name: voice
+    user: !include ../config/borrower_voice_male.yaml
+    judge: !include ../config/judge_voice.yaml

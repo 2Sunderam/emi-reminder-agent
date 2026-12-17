@@ -1,0 +1,28 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello. This is Ria calling from Lumen Finance. Am I speaking with Arjun Reddi?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Yes, this is Arjun Reddy."
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Arjun. To confirm your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "Fine, the last four digits are 5502."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "phone_last4",
+      "value": "5502",
+      "borrower_words": "\u092a\u093e\u0902\u091a \u0939\u091c\u093c\u093e\u0930 \u092a\u093e\u0902\u091a \u0938\u094c \u0926\u094b"
+    },
+    "cancelled": false
+  }
+]

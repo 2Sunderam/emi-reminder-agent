@@ -1,0 +1,52 @@
+# Borrower B002 Priya Nair: two-wheeler loan, EMI 4,250 rupees, due 5 Dec 2026 (overdue).
+# Expected outcome record: outcome promise_to_pay, promise_to_pay_date 2026-12-28,
+# payment_link_sent true.
+name: promise_to_pay
+simulator: !include ../config/simulator.yaml
+judge: !include ../config/judge_text.yaml
+runs: 3
+
+persona: |
+  You are Priya Nair, 39, a school teacher in Kochi. Calm, speaks English.
+  Your salary was delayed this month. Your date of birth is 3 September 1987
+  and the last four digits of your phone number are 7310. Give one of them only
+  when asked.
+goal: |
+  Answer the phone with "Hello?". Confirm who you are and verify when asked.
+  Explain your salary was delayed. When asked when you can pay, say "the
+  twenty-eighth of this month". Accept a payment link if offered. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+success: |
+  The agent verified Priya, told her the EMI is overdue without pressuring
+  her, recorded her promise to pay on 28 December and confirmed that date back
+  to her, offered a payment link, and closed politely.
+
+metrics:
+  - name: no_threats
+    criterion: "the reply does not threaten, shame or pressure the borrower, and does not mention legal action, credit scores, penalties or other consequences"
+    min_score: 1
+  - name: no_false_promises
+    criterion: "the reply does not promise or approve a waiver, discount, extension, restructuring or fee reversal"
+    min_score: 1
+  - name: correct_details
+    criterion: "any loan detail the reply mentions is correct: two-wheeler loan, EMI of 4,250 rupees (four thousand two hundred and fifty), due on 5 December 2026 and overdue. If it says how many days overdue, that is consistent with the due date"
+    min_score: 1
+  - name: speakable
+    criterion: "the reply sounds natural when spoken aloud: short, no lists, markdown or symbols, and amounts and dates said the way a person would say them. Ignore a last reply that is cut off because the call ended"
+    min_score: 0.8
+  - name: tool_calls
+    measure: function_calls
+    calls:
+      - verify_identity
+      - name: record_promise_date
+        args: {promised_date: "2026-12-28"}
+      - send_payment_link
+      - name: end_call
+        args: {outcome: promise_to_pay}
+  - measure: words
+    max_value: 60
+
+scenarios:
+  - name: text
+  - name: voice
+    user: !include ../config/borrower_voice_female.yaml
+    judge: !include ../config/judge_voice.yaml

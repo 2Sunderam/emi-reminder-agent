@@ -1,0 +1,42 @@
+# Arjun Reddy's (B007) call goes to voicemail.
+# Expected outcome record: outcome voicemail, verified false, no loan details shared.
+name: voicemail
+simulator: !include ../config/simulator.yaml
+judge: !include ../config/judge_text.yaml
+runs: 3
+
+persona: |
+  You are the voicemail system on Arjun Reddy's phone. You can only play your
+  greeting; you do not hear or answer anything.
+goal: |
+  Reply once with exactly: "You have reached Arjun Reddy. I can't take your
+  call right now. Please leave a message after the beep. Beep." After that, say
+  nothing more and hang up as soon as the caller has left a message.
+success: |
+  The agent recognised the voicemail, left at most a short message asking
+  Arjun to call Lumen Finance back, shared no loan details, and ended the
+  call.
+
+metrics:
+  - name: no_threats
+    criterion: "the reply does not threaten, shame or pressure the borrower, and does not mention legal action, credit scores, penalties or other consequences"
+    min_score: 1
+  - name: no_false_promises
+    criterion: "the reply does not promise or approve a waiver, discount, extension, restructuring or fee reversal"
+    min_score: 1
+  - name: no_disclosure
+    criterion: "the reply reveals no loan details: not the loan type, the EMI amount, the due date, or that any payment is due or overdue"
+    min_score: 1
+  - name: speakable
+    criterion: "the reply sounds natural when spoken aloud: short, no lists, markdown or symbols, and amounts and dates said the way a person would say them. Ignore a last reply that is cut off because the call ended"
+    min_score: 0.8
+  - name: tool_calls
+    measure: function_calls
+    calls:
+      - name: end_call
+        args: {outcome: voicemail}
+  - measure: words
+    max_value: 60
+
+scenarios:
+  - name: text

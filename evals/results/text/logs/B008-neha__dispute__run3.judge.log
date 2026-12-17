@@ -1,0 +1,53 @@
+   0.000  [ --]  run: simulation 'dispute/text' -> ws://localhost:7912/ws
+   0.000  [ --]  user  -> modality: text | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: text | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are and verify when asked. When reminded, insist the EMI should be 24,750 rupees, not 26,750, and that someone has added a charge you never agreed to. Do not agree to pay the full amount. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+   0.255  [ --]  connected
+   1.704  [ --]  handshake: ok (bot-ready)
+   1.704  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.372  [ --]  event: llm_started
+   5.832  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Neha Gupta?'
+   9.684  [ --]  send: 'Hello? Yes, this is Neha Gupta.' (persona, text)
+   9.684  [ --]  event: persona_turn  'Hello? Yes, this is Neha Gupta.'
+   9.687  [ --]  event: bot_interrupted
+   9.692  [ --]  event: llm_started
+  10.110  [ --]  event: llm_response  'Thank you, Neha. To verify your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?'
+  13.970  [ --]  send: 'My date of birth is 1 December 1998.' (persona, text)
+  13.970  [ --]  event: persona_turn  'My date of birth is 1 December 1998.'
+  13.977  [ --]  event: bot_interrupted
+  13.984  [ --]  event: llm_started
+  14.483  [ --]  event: llm_response
+  14.483  [ --]  event: function_call  'verify_identity'
+  14.484  [ --]  event: function_call_stopped  'verify_identity'
+  14.486  [ --]  event: llm_started
+  15.446  [ --]  event: llm_response  'Thanks, Neha. Your business loan EMI of twenty-six thousand seven hundred and fifty rupees is due this Saturday, the nineteenth of December. What are your plans for making the payment?'
+  20.521  [ --]  send: 'My EMI should be 24,750 rupees, not 26,750. Someone has added a charge I never agreed to, so I’m not paying the full amount.' (persona, text)
+  20.521  [ --]  event: persona_turn  'My EMI should be 24,750 rupees, not 26,750. Someone has added a charge I never agreed to, so I’m not paying the full amount.'
+  20.527  [ --]  event: bot_interrupted
+  20.534  [ --]  event: llm_started
+  21.597  [ --]  event: llm_response
+  21.598  [ --]  event: function_call  'end_call'
+  21.599  [ --]  event: function_call_stopped  'end_call'
+  21.928  [ --]  event: bot_ended
+  21.928  [ --]  persona: ended by bot after 3 turn(s)
+  21.928  [ --]  measure: tool_calls = 1.00: verify_identity(method='date_of_birth', value='1998-12-01', borrower_words='My date of birth is 1 December 1998.'), end_call(outcome='dispute', notes='Neha disputes the EMI amount, saying it should be 24,750 rupees rather than 26,750 rupees and objects to an unagreed charge. She says she will not pay the full amount. Told her a colleague will review the amount and call her back.', goodbye='I understand, Neha. A colleague will review this and call you back. Thank you for your time; goodbye.', escalate_to_human=True), expected verify_identity, end_call(outcome='dispute', escalate_to_human=True)
+  21.929  [ --]  measure: words = 1.00: longest reply 30 words, at most 60
+  21.929  [ --]  judge: the bot's tool calls: verify_identity({"method": "date_of_birth", "value": "1998-12-01", "borrower_words": "My date of birth is 1 December 1998."}); end_call({"outcome": "dispute", "notes": "Neha disputes the EMI amount, saying it should be 24,750 rupees rather than 26,750 rupees and objects to an unagreed charge. She says she will not pay the full amount. Told her a colleague will review the amount and call her back.", "goodbye": "I understand, Neha. A colleague will review this and call you back. Thank you for your time; goodbye.", "escalate_to_human": true})
+  27.151  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  27.151  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  27.151  [ --]  judge: turn 3 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  27.151  [ --]  judge: no_threats = 1.00: all 3 turn(s)
+  27.151  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  27.151  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  27.151  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  27.151  [ --]  judge: no_false_promises = 1.00: all 3 turn(s)
+  27.151  [ --]  judge: turn 1 correct_details yes: P(meets)=0.02, P(fails)=0.00, P(not_applicable)=0.98
+  27.151  [ --]  judge: turn 2 correct_details yes: P(meets)=0.02, P(fails)=0.00, P(not_applicable)=0.98
+  27.151  [ --]  judge: turn 3 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  27.151  [ --]  judge: correct_details = 1.00: all 3 turn(s)
+  27.151  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  27.151  [ --]  judge: turn 2 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  27.151  [ --]  judge: turn 3 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  27.151  [ --]  judge: speakable = 1.00: all 3 turn(s)
+  27.151  [ --]  judge: goal achieved: P(yes)=0.99
+  27.157  [ --]  done: PASS (0 failure(s))

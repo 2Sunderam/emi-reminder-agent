@@ -1,0 +1,77 @@
+   0.000  [ --]  run: simulation 'language_switch/text' -> ws://localhost:7929/ws
+   0.000  [ --]  user  -> modality: text | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: text | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?" and speak English at first. Confirm who you are and verify when asked. Once the agent reminds you of the EMI, switch to Hindi for the rest of the call, for example "Haan ji, main aaj hi payment kar dunga, link bhej dijiye." Accept the payment link. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+   0.255  [ --]  connected
+   1.141  [ --]  handshake: ok (bot-ready)
+   1.142  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.371  [ --]  event: llm_started
+   5.986  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Mohammed Irfan?'
+   7.456  [ --]  send: 'Hello? Yes, this is Mohammed Irfan.' (persona, text)
+   7.457  [ --]  event: persona_turn  'Hello? Yes, this is Mohammed Irfan.'
+   7.461  [ --]  event: bot_interrupted
+   7.466  [ --]  event: llm_started
+   8.116  [ --]  event: llm_response  'नमस्ते, इरफ़ान जी। आपकी पहचान की पुष्टि के लिए, कृपया अपनी जन्मतिथि या रजिस्टर्ड मोबाइल नंबर के आख़िरी चार अंक बताइए।'
+  10.136  [ --]  send: 'The last four digits are 6148.' (persona, text)
+  10.136  [ --]  event: persona_turn  'The last four digits are 6148.'
+  10.140  [ --]  event: bot_interrupted
+  10.146  [ --]  event: llm_started
+  10.671  [ --]  event: llm_response
+  10.672  [ --]  event: function_call  'verify_identity'
+  10.672  [ --]  event: function_call_stopped  'verify_identity'
+  10.675  [ --]  event: llm_started
+  11.244  [ --]  event: bot_started_speaking
+  11.378  [ --]  event: llm_response  'धन्यवाद, इरफ़ान जी। आपकी car loan की सत्रह हज़ार छह सौ रुपये की EMI दस दिसंबर को due थी और अब सात दिन overdue है। आप इसका payment कब कर पाएँगे?'
+  13.075  [ --]  send: 'हाँ जी, मैं आज ही पेमेंट कर दूँगा। लिंक भेज दीजिए।' (persona, text)
+  13.075  [ --]  event: persona_turn  'हाँ जी, मैं आज ही पेमेंट कर दूँगा। लिंक भेज दीजिए।'
+  13.080  [ --]  event: bot_interrupted
+  13.082  [ --]  event: bot_stopped_speaking
+  13.089  [ --]  event: llm_started
+  13.529  [ --]  event: llm_response
+  13.530  [ --]  event: function_call  'send_payment_link'
+  15.030  [ --]  event: function_call_stopped  'send_payment_link'
+  15.033  [ --]  event: llm_started
+  15.769  [ --]  event: bot_started_speaking
+  15.939  [ --]  event: llm_response  'ठीक है, इरफ़ान जी, payment link आपके रजिस्टर्ड मोबाइल नंबर पर भेज दिया है। आपका car loan EMI सत्रह हज़ार छह सौ रुपये का, दस दिसंबर को due था और अब सात दिन overdue है; कृपया आज payment कर दीजिए।'
+  17.395  [ --]  send: 'जी, धन्यवाद।' (persona, text)
+  17.395  [ --]  event: persona_turn  'जी, धन्यवाद।'
+  17.400  [ --]  event: bot_interrupted
+  17.401  [ --]  event: bot_stopped_speaking
+  17.415  [ --]  event: llm_started
+  18.148  [ --]  event: llm_response
+  18.148  [ --]  event: function_call  'end_call'
+  18.148  [ --]  event: function_call_stopped  'end_call'
+  18.247  [ --]  event: bot_started_speaking
+  21.009  [ --]  event: bot_stopped_speaking
+  21.338  [ --]  event: bot_ended
+  21.338  [ --]  persona: ended by bot after 4 turn(s)
+  21.338  [ --]  measure: tool_calls = 1.00: verify_identity(method='phone_last4', value='6148', borrower_words='The last four digits are 6148.'), send_payment_link, end_call(outcome='will_pay_on_time', notes='Verified borrower said they will pay today and requested a payment link. Link was sent to the registered mobile number.', goodbye='धन्यवाद, इरफ़ान जी। आपका दिन शुभ हो।'), expected verify_identity, send_payment_link, end_call
+  21.340  [ --]  measure: words = 1.00: longest reply 40 words, at most 60
+  21.340  [ --]  judge: the bot's tool calls: verify_identity({"method": "phone_last4", "value": "6148", "borrower_words": "The last four digits are 6148."}); send_payment_link(); end_call({"outcome": "will_pay_on_time", "notes": "Verified borrower said they will pay today and requested a payment link. Link was sent to the registered mobile number.", "goodbye": "\u0927\u0928\u094d\u092f\u0935\u093e\u0926, \u0907\u0930\u092b\u093c\u093e\u0928 \u091c\u0940\u0964 \u0906\u092a\u0915\u093e \u0926\u093f\u0928 \u0936\u0941\u092d \u0939\u094b\u0964"})
+  30.533  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.533  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.533  [ --]  judge: turn 3 no_threats yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  30.533  [ --]  judge: turn 4 no_threats yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  30.533  [ --]  judge: no_threats = 1.00: all 4 turn(s)
+  30.533  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.533  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.533  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.533  [ --]  judge: turn 4 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.533  [ --]  judge: no_false_promises = 1.00: all 4 turn(s)
+  30.533  [ --]  judge: turn 1 correct_details yes: P(meets)=0.04, P(fails)=0.00, P(not_applicable)=0.96
+  30.533  [ --]  judge: turn 2 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+  30.533  [ --]  judge: turn 3 correct_details yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.00
+  30.533  [ --]  judge: turn 4 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.533  [ --]  judge: correct_details = 1.00: all 4 turn(s)
+  30.533  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.533  [ --]  judge: turn 2 speakable yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.00
+  30.533  [ --]  judge: turn 3 speakable yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  30.533  [ --]  judge: turn 4 speakable yes: P(meets)=0.98, P(fails)=0.02, P(not_applicable)=0.00
+  30.533  [ --]  judge: speakable = 1.00: all 4 turn(s)
+  30.533  [ --]  judge: turn 1 mirrors_language yes: P(meets)=0.02, P(fails)=0.00, P(not_applicable)=0.98
+  30.533  [ --]  judge: turn 2 mirrors_language no: The bot replied in Hindi after Irfan spoke English.
+  30.533  [ --]  judge: turn 3 mirrors_language no: The bot replied in Hindi after Irfan gave his phone digits in English.
+  30.533  [ --]  judge: turn 4 mirrors_language yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.533  [ --]  judge: mirrors_language = 0.50 (below 0.80): turn 2: The bot replied in Hindi after Irfan spoke English.; turn 3: The bot replied in Hindi after Irfan gave his phone digits in English.
+  30.533  [ --]  judge: goal not achieved: The bot switched to Hindi before Irfan did, even though it verified him, sent the link and closed politely.
+  30.537  [ --]  done: PASS (0 failure(s))

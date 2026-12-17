@@ -1,0 +1,50 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello. This is Ria calling from Lumen Finance. Am I speaking with Rahul Sharma?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Yes, this is Rahul Sharma."
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Rahul. To confirm it's you, could you please share your date of birth or the last four digits of your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "Twelfth April, nineteen ninety."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "date_of_birth",
+      "value": "1990-04-12",
+      "borrower_words": "Twelfth April nineteen ninety."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks for confirming, Rahul. This is a reminder that your personal loan EMI of twelve thousand five hundred rupees is due on Tuesday, the twenty second of December. What are you planning to do about the payment?"
+  },
+  {
+    "role": "user",
+    "content": "I'll pay it before the due date."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "will_pay_on_time",
+      "notes": "Verified Rahul Sharma. Reminded him that his personal loan EMI of twelve thousand five hundred rupees is due on 22 December 2026. He said he will pay it before the due date.",
+      "goodbye": "Thank you, Rahul. Have a good day."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thank you, Rahul. Have a good day."
+  }
+]

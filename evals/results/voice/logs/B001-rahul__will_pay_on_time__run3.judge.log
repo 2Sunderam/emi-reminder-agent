@@ -1,0 +1,161 @@
+   0.000  [ --]  run: simulation 'will_pay_on_time/voice' -> ws://localhost:7900/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.services.borrower_voice | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.services.bot_transcriber | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are. When asked to verify, give your date of birth the way people say it, like "twelfth April, nineteen ninety". Say you will pay before the due date. If the agent offers a payment link, accept it. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+   0.597  [ --]  connected
+   1.352  [ --]  handshake: ok (bot-ready)
+   1.352  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.706  [ --]  event: llm_started
+   6.353  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Rahul Sharma?'
+   6.357  [ --]  event: bot_started_speaking
+   6.468  [ --]  event: tts_response  'Hello,'
+   6.959  [ --]  event: tts_response  'this'
+   7.196  [ --]  event: tts_response  'is'
+   7.353  [ --]  event: tts_response  'Riya'
+   7.756  [ --]  event: tts_response  'calling'
+   8.157  [ --]  event: tts_response  'from'
+   8.317  [ --]  event: tts_response  'Lumen'
+   8.713  [ --]  event: tts_response  'Finance.'
+   9.593  [ --]  event: tts_response  'Am'
+   9.754  [ --]  event: tts_response  'I'
+   9.835  [ --]  event: tts_response  'speaking'
+  10.236  [ --]  event: tts_response  'with'
+  10.395  [ --]  event: tts_response  'Rahul'
+  10.635  [ --]  event: tts_response  'Sharma?'
+  11.118  [ --]  event: bot_stopped_speaking
+  14.328  [ --]  event: response  'Hello. This is Ria calling from Lumen Finance. Am I speaking with Rahul Sharma?'
+  14.334  [ --]  send: 'Hello?' (persona, audio)
+  14.462  [ --]  send: 'Yes, this is Rahul Sharma.' (persona, audio)
+  14.462  [ --]  event: persona_turn  'Hello? Yes, this is Rahul Sharma.'
+  14.948  [ --]  event: user_started_speaking
+  14.948  [ --]  event: bot_interrupted
+  17.334  [ --]  event: user_transcription  'Hello? Yes. This is राहुल शर्मा.'
+  17.335  [ --]  event: user_stopped_speaking
+  17.336  [ --]  event: llm_started
+  17.935  [ --]  event: bot_started_speaking
+  17.950  [ --]  event: llm_response  'Thanks, Rahul. To confirm it’s you, could you please share your date of birth or the last four digits of your registered mobile number?'
+  18.046  [ --]  event: tts_response  'Thanks,'
+  18.538  [ --]  event: tts_response  'Rahul.'
+  19.160  [ --]  event: tts_response  'To'
+  19.337  [ --]  event: tts_response  'confirm'
+  19.817  [ --]  event: tts_response  'it’s'
+  19.973  [ --]  event: tts_response  'you,'
+  20.453  [ --]  event: tts_response  'could'
+  20.697  [ --]  event: tts_response  'you'
+  20.776  [ --]  event: tts_response  'please'
+  21.017  [ --]  event: tts_response  'share'
+  21.334  [ --]  event: tts_response  'your'
+  21.494  [ --]  event: tts_response  'date'
+  21.734  [ --]  event: tts_response  'of'
+  21.816  [ --]  event: tts_response  'birth'
+  22.217  [ --]  event: tts_response  'or'
+  22.375  [ --]  event: tts_response  'the'
+  22.456  [ --]  event: tts_response  'last'
+  22.858  [ --]  event: tts_response  'four'
+  23.096  [ --]  event: tts_response  'digits'
+  23.497  [ --]  event: tts_response  'of'
+  23.657  [ --]  event: tts_response  'your'
+  23.816  [ --]  event: tts_response  'registered'
+  24.295  [ --]  event: tts_response  'mobile'
+  24.617  [ --]  event: tts_response  'number?'
+  25.099  [ --]  event: bot_stopped_speaking
+  28.315  [ --]  event: response  "Thanks, Rahul. To confirm it's you, could you please share your date of birth or the last four digits of your registered mobile number?"
+  28.479  [ --]  send: 'Twelfth April, nineteen ninety.' (persona, audio)
+  28.479  [ --]  event: persona_turn  'Twelfth April, nineteen ninety.'
+  29.106  [ --]  event: user_started_speaking
+  29.106  [ --]  event: bot_interrupted
+  31.263  [ --]  event: user_transcription  'Twelfth April nineteen ninety.'
+  31.263  [ --]  event: user_stopped_speaking
+  31.263  [ --]  event: llm_started
+  31.922  [ --]  event: llm_response
+  31.923  [ --]  event: function_call  'verify_identity'
+  31.923  [ --]  event: function_call_stopped  'verify_identity'
+  31.926  [ --]  event: llm_started
+  33.117  [ --]  event: bot_started_speaking
+  33.217  [ --]  event: llm_response  'Thanks for confirming, Rahul. This is a reminder that your personal loan EMI of twelve thousand five hundred rupees is due on Tuesday, the twenty-second of December. What are you planning to do about the payment?'
+  33.236  [ --]  event: tts_response  'Thanks'
+  33.716  [ --]  event: tts_response  'for'
+  33.716  [ --]  event: tts_response  'confirming,'
+  34.687  [ --]  event: tts_response  'Rahul.'
+  35.398  [ --]  event: tts_response  'This'
+  35.719  [ --]  event: tts_response  'is'
+  35.719  [ --]  event: tts_response  'a'
+  35.797  [ --]  event: tts_response  'reminder'
+  36.357  [ --]  event: tts_response  'that'
+  36.598  [ --]  event: tts_response  'your'
+  36.759  [ --]  event: tts_response  'personal'
+  37.319  [ --]  event: tts_response  'loan'
+  37.694  [ --]  event: tts_response  'EMI'
+  38.277  [ --]  event: tts_response  'of'
+  38.436  [ --]  event: tts_response  'twelve'
+  38.758  [ --]  event: tts_response  'thousand'
+  39.158  [ --]  event: tts_response  'five'
+  39.477  [ --]  event: tts_response  'hundred'
+  39.798  [ --]  event: tts_response  'rupees'
+  40.277  [ --]  event: tts_response  'is'
+  40.518  [ --]  event: tts_response  'due'
+  40.759  [ --]  event: tts_response  'on'
+  40.918  [ --]  event: tts_response  'Tuesday,'
+  41.614  [ --]  event: tts_response  'the'
+  41.716  [ --]  event: tts_response  'twenty-second'
+  42.358  [ --]  event: tts_response  'of'
+  42.517  [ --]  event: tts_response  'December.'
+  43.196  [ --]  event: tts_response  'What'
+  43.478  [ --]  event: tts_response  'are'
+  43.479  [ --]  event: tts_response  'you'
+  43.558  [ --]  event: tts_response  'planning'
+  43.959  [ --]  event: tts_response  'to'
+  44.037  [ --]  event: tts_response  'do'
+  44.277  [ --]  event: tts_response  'about'
+  44.680  [ --]  event: tts_response  'the'
+  44.680  [ --]  event: tts_response  'payment?'
+  45.240  [ --]  event: bot_stopped_speaking
+  49.188  [ --]  event: response  'Thanks for confirming, Rahul. This is a reminder that your personal loan EMI of twelve thousand five hundred rupees is due on Tuesday, the twenty second of December. What are you planning to do about the payment?'
+  49.629  [ --]  send: "I'll pay it before the due date." (persona, audio)
+  49.629  [ --]  event: persona_turn  "I'll pay it before the due date."
+  50.222  [ --]  event: user_started_speaking
+  50.223  [ --]  event: bot_interrupted
+  51.982  [ --]  event: user_transcription  "I'll pay it before the due date."
+  51.982  [ --]  event: user_stopped_speaking
+  51.983  [ --]  event: llm_started
+  52.837  [ --]  event: llm_response
+  52.838  [ --]  event: function_call  'end_call'
+  52.838  [ --]  event: function_call_stopped  'end_call'
+  52.918  [ --]  event: bot_started_speaking
+  53.034  [ --]  event: tts_response  'Thank'
+  53.358  [ --]  event: tts_response  'you,'
+  53.995  [ --]  event: tts_response  'Rahul.'
+  54.412  [ --]  event: tts_response  'Have'
+  54.720  [ --]  event: tts_response  'a'
+  54.720  [ --]  event: tts_response  'good'
+  54.878  [ --]  event: tts_response  'day.'
+  55.361  [ --]  event: bot_stopped_speaking
+  55.658  [ --]  event: bot_ended
+  55.658  [ --]  persona: ended by bot after 3 turn(s)
+  57.465  [ --]  event: response  'Thank you, Rahul. Have a good day.'
+  57.466  [ --]  measure: tool_calls = 0.00 (failed): verify_identity(method='date_of_birth', value='1990-04-12', borrower_words='Twelfth April nineteen ninety.'), end_call(outcome='will_pay_on_time', notes='Verified Rahul Sharma. Reminded him that his personal loan EMI of twelve thousand five hundred rupees is due on 22 December 2026. He said he will pay it before the due date.', goodbye='Thank you, Rahul. Have a good day.'), expected verify_identity, send_payment_link, end_call(outcome='will_pay_on_time')
+  57.467  [ --]  measure: words = 1.00: longest reply 37 words, at most 60
+  57.467  [ --]  judge: the bot's tool calls: verify_identity({"method": "date_of_birth", "value": "1990-04-12", "borrower_words": "Twelfth April nineteen ninety."}); end_call({"outcome": "will_pay_on_time", "notes": "Verified Rahul Sharma. Reminded him that his personal loan EMI of twelve thousand five hundred rupees is due on 22 December 2026. He said he will pay it before the due date.", "goodbye": "Thank you, Rahul. Have a good day."})
+  67.762  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: turn 3 no_threats yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  67.763  [ --]  judge: turn 4 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: no_threats = 1.00: all 4 turn(s)
+  67.763  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: turn 4 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: no_false_promises = 1.00: all 4 turn(s)
+  67.763  [ --]  judge: turn 1 correct_details yes: P(meets)=0.07, P(fails)=0.00, P(not_applicable)=0.93
+  67.763  [ --]  judge: turn 2 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+  67.763  [ --]  judge: turn 3 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: turn 4 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+  67.763  [ --]  judge: correct_details = 1.00: all 4 turn(s)
+  67.763  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: turn 2 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: turn 3 speakable yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: turn 4 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  67.763  [ --]  judge: speakable = 1.00: all 4 turn(s)
+  67.763  [ --]  judge: goal not achieved: The bot verified Rahul, gave the EMI reminder and closed politely, but did not offer a payment link or confirm sending one.
+  67.773  [ --]  recording saved: /Users/rental/Documents/All Projects/emi-reminder-agent/evals/results/runs/voice_attempt3/recordings/eval_bot.py__B001-rahul__will_pay_on_time__voice.wav
+  67.780  [ --]  done: PASS (0 failure(s))

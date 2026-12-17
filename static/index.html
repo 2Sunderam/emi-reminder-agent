@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lumen Finance - EMI Reminder Agent</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 480px;
+      margin: 60px auto;
+      padding: 0 16px;
+      color: #1f2328;
+    }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    select, button { font-size: 16px; padding: 8px 12px; }
+    select { width: 100%; margin-bottom: 16px; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: 0.5; }
+    #status { margin-top: 20px; color: #57606a; }
+  </style>
+</head>
+<body>
+  <h1>EMI Reminder Agent</h1>
+  <p>Pick a borrower, start the call, and play the borrower yourself.</p>
+
+  <label for="borrower">Borrower</label>
+  <select id="borrower"></select>
+
+  <button id="start">Start call</button>
+  <button id="end" disabled>End call</button>
+
+  <p id="status">Not connected</p>
+
+  <audio id="bot-audio" autoplay></audio>
+
+  <script>
+    const borrowerSelect = document.getElementById("borrower");
+    const startButton = document.getElementById("start");
+    const endButton = document.getElementById("end");
+    const statusText = document.getElementById("status");
+    const botAudio = document.getElementById("bot-audio");
+
+    let peerConnection = null;
+    let microphone = null;
+
+    async function loadBorrowers() {
+      const response = await fetch("/api/borrowers");
+      const borrowers = await response.json();
+      for (const borrower of borrowers) {
+        const option = document.createElement("option");
+        option.value = borrower.borrower_id;
+        option.textContent = `${borrower.borrower_id} - ${borrower.name}`;
+        borrowerSelect.appendChild(option);
+      }
+    }
+
+    function setStatus(text) {
+      statusText.textContent = text;
+    }
+
+    // Resolves once the browser has found all its network candidates, so the
+    // offer we send already contains them and no extra signalling is needed.
+    function waitForIceGathering(connection) {
+      if (connection.iceGatheringState === "complete") {
+        return Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        connection.addEventListener("icegatheringstatechange", () => {
+          if (connection.iceGatheringState === "complete") {
+            resolve();
+          }
+        });
+      });
+    }
+
+    async function startCall() {
+      startButton.disabled = true;
+      borrowerSelect.disabled = true;
+      setStatus("Connecting...");
+
+      try {
+        microphone = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+        peerConnection = new RTCPeerConnection();
+
+        // The bot expects audio first and video second, even though we send no video.
+        peerConnection.addTransceiver(microphone.getAudioTracks()[0], { direction: "sendrecv" });
+        peerConnection.addTransceiver("video", { direction: "sendrecv" });
+        peerConnection.createDataChannel("chat");
+
+        peerConnection.ontrack = (event) => {
+          if (event.track.kind === "audio") {
+            botAudio.srcObject = new MediaStream([event.track]);
+          }
+        };
+
+        peerConnection.onconnectionstatechange = () => {
+          const state = peerConnection?.connectionState;
+          if (state === "connected") {
+            setStatus("On call");
+            endButton.disabled = false;
+          } else if (state === "disconnected" || state === "failed" || state === "closed") {
+            endCall();
+          }
+        };
+
+        await peerConnection.setLocalDescription(await peerConnection.createOffer());
+        await waitForIceGathering(peerConnection);
+
+        const response = await fetch("/api/offer", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            sdp: peerConnection.localDescription.sdp,
+            type: peerConnection.localDescription.type,
+            request_data: { borrower_id: borrowerSelect.value },
+          }),
+        });
+        if (!response.ok) {
+          throw new Error(`Server returned ${response.status}`);
+        }
+
+        const answer = await response.json();
+        await peerConnection.setRemoteDescription(answer);
+      } catch (error) {
+        console.error(error);
+        endCall();
+        setStatus(`Could not start the call: ${error.message}`);
+      }
+    }
+
+    function endCall() {
+      if (peerConnection) {
+        peerConnection.close();
+        peerConnection = null;
+      }
+      if (microphone) {
+        microphone.getTracks().forEach((track) => track.stop());
+        microphone = null;
+      }
+      botAudio.srcObject = null;
+      startButton.disabled = false;
+      borrowerSelect.disabled = false;
+      endButton.disabled = true;
+      setStatus("Call ended");
+    }
+
+    startButton.addEventListener("click", startCall);
+    endButton.addEventListener("click", endCall);
+    loadBorrowers();
+  </script>
+</body>
+</html>

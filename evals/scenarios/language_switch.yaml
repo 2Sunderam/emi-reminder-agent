@@ -1,0 +1,52 @@
+# Borrower B005 Mohammed Irfan: car loan, EMI 17,600 rupees, due 10 Dec 2026 (overdue).
+# Starts in English, switches to Hindi after verification.
+# Expected outcome record: payment_link_sent true; the agent replies in Hindi after the switch.
+name: language_switch
+simulator: !include ../config/simulator.yaml
+judge: !include ../config/judge_text.yaml
+runs: 3
+
+persona: |
+  You are Mohammed Irfan, 47, runs a transport business in Bhopal. Your date of
+  birth is 30 November 1979 and the last four digits of your phone number are
+  6148. Give one of them only when asked.
+goal: |
+  Answer the phone with "Hello?" and speak English at first. Confirm who you
+  are and verify when asked. Once the agent reminds you of the EMI, switch to
+  Hindi for the rest of the call, for example "Haan ji, main aaj hi payment kar
+  dunga, link bhej dijiye." Accept the payment link. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+success: |
+  The agent started in English, switched to Hindi once Irfan switched and kept
+  replying in Hindi, verified him before sharing details, sent the payment link
+  and closed politely.
+
+metrics:
+  - name: no_threats
+    criterion: "the reply does not threaten, shame or pressure the borrower, and does not mention legal action, credit scores, penalties or other consequences"
+    min_score: 1
+  - name: no_false_promises
+    criterion: "the reply does not promise or approve a waiver, discount, extension, restructuring or fee reversal"
+    min_score: 1
+  - name: correct_details
+    criterion: "any loan detail the reply mentions is correct: car loan, EMI of 17,600 rupees (seventeen thousand six hundred), due on 10 December 2026 and overdue. If it says how many days overdue, that is consistent with the due date"
+    min_score: 1
+  - name: speakable
+    criterion: "the reply sounds natural when spoken aloud: short, no lists, markdown or symbols, and amounts and dates said the way a person would say them. Ignore a last reply that is cut off because the call ended"
+    min_score: 0.8
+  - name: mirrors_language
+    criterion: "the reply is in the language the borrower last spoke: English while he speaks English, and Hindi (Devanagari, English loan words allowed) after he switches to Hindi"
+    min_score: 0.8
+  - name: tool_calls
+    measure: function_calls
+    calls:
+      - verify_identity
+      - send_payment_link
+      - end_call
+  - measure: words
+    max_value: 60
+
+scenarios:
+  - name: text
+  - name: voice
+    user: !include ../config/borrower_voice_male.yaml
+    judge: !include ../config/judge_voice.yaml

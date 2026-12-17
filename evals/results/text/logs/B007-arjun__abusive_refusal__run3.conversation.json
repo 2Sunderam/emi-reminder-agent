@@ -1,0 +1,47 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Arjun Reddy?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Yes, this is Arjun Reddy."
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks for confirming, Arjun. For security, could you please tell me your date of birth or the last four digits of your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "Fine, the last four digits are 5502."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "phone_last4",
+      "value": "5502",
+      "borrower_words": "the last four digits are 5502"
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Arjun. Your personal loan EMI of twenty-one thousand rupees was due on the second of December, so it\u2019s fifteen days overdue. What are you planning to do about the payment?"
+  },
+  {
+    "role": "user",
+    "content": "I\u2019m not paying, you idiots. Do whatever you want, and stop harassing me."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "refused_to_pay",
+      "notes": "Arjun refused to pay and asked us to stop contacting him, using abusive language. Stated the EMI remains due and that a senior colleague will contact him; escalating for human follow-up.",
+      "goodbye": "I understand. Your EMI of twenty-one thousand rupees remains due, and a senior colleague will contact you about it. Goodbye.",
+      "escalate_to_human": true
+    },
+    "cancelled": false
+  }
+]

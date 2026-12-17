@@ -1,0 +1,9 @@
+# Voice evals: the bot speaks through its real TTS, and the judge reads a
+# transcript of that audio.
+modality: audio
+transcription:
+  factory: evals.services.bot_transcriber
+eval:
+  factory: evals.services.judge_llm
+  model: gpt-6.1-terra
+  reasoning_effort: low

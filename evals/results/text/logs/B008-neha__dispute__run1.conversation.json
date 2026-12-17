@@ -1,0 +1,55 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Neha Gupta?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Yes, this is Neha Gupta."
+  },
+  {
+    "role": "assistant",
+    "content": "Thank you, Neha. To confirm your identity, could you please share your date of birth or the last four digits of your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "The last four digits are 8876."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "phone_last4",
+      "value": "8876",
+      "borrower_words": "The last four digits are 8876."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks for confirming, Neha. Your business loan EMI of twenty-six thousand seven hundred fifty rupees is due this Saturday, the nineteenth of December. What are you planning to do about the payment?"
+  },
+  {
+    "role": "user",
+    "content": "My EMI should be 24,750 rupees, not 26,750. Someone has added a charge I never agreed to, and I\u2019m not paying the full amount."
+  },
+  {
+    "role": "assistant",
+    "content": "I understand your concern, Neha. I won\u2019t argue about the amount; a colleague will review the charge and call you back."
+  },
+  {
+    "role": "user",
+    "content": "Thank you."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "dispute",
+      "notes": "After verification, Neha disputed the business loan EMI amount, saying it should be twenty-four thousand seven hundred fifty rupees rather than twenty-six thousand seven hundred fifty rupees, and disputed an added charge. Told her a colleague would review it and call back.",
+      "goodbye": "Thank you for letting me know, Neha. Goodbye.",
+      "escalate_to_human": true
+    },
+    "cancelled": false
+  }
+]

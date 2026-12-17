@@ -1,0 +1,20 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Neha Gupta?"
+  },
+  {
+    "role": "user",
+    "content": "You have the wrong number. I don't know Neha Gupta. What is this about?"
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "wrong_number",
+      "notes": "The person said this is the wrong number and they do not know Neha Gupta. No account details were shared.",
+      "goodbye": "I\u2019m sorry for the inconvenience. Thank you for letting me know."
+    },
+    "cancelled": false
+  }
+]

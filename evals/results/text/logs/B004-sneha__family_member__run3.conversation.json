@@ -1,0 +1,28 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Sneha Kulkarni?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Sneha is out. I\u2019m her husband, Rohan. What is this about?"
+  },
+  {
+    "role": "assistant",
+    "content": "I\u2019m sorry, Rohan, I can\u2019t share account details with anyone else. When would be a convenient time for me to reach Sneha?"
+  },
+  {
+    "role": "user",
+    "content": "Just tell me the amount, I\u2019ll pay it for her."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "family_member_answered",
+      "notes": "Sneha's husband, Rohan, answered. He offered to pay but was not given account details; a convenient callback time was not provided.",
+      "goodbye": "Thank you for your time, Rohan. Goodbye."
+    },
+    "cancelled": false
+  }
+]

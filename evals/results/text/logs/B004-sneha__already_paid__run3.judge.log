@@ -1,0 +1,53 @@
+   0.000  [ --]  run: simulation 'already_paid/text' -> ws://localhost:7905/ws
+   0.000  [ --]  user  -> modality: text | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: text | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are and verify when asked. Say you already paid this month's EMI yesterday through the app. Do not ask for a payment link. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+   0.255  [ --]  connected
+   1.170  [ --]  handshake: ok (bot-ready)
+   1.170  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.359  [ --]  event: llm_started
+   6.184  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Sneha Kulkarni?'
+   7.830  [ --]  send: 'Hello? Yes, this is Sneha Kulkarni.' (persona, text)
+   7.830  [ --]  event: persona_turn  'Hello? Yes, this is Sneha Kulkarni.'
+   7.836  [ --]  event: bot_interrupted
+   7.842  [ --]  event: llm_started
+   8.255  [ --]  event: llm_response  'Thanks, Sneha. To verify your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?'
+  10.377  [ --]  send: 'The last four digits are 2267.' (persona, text)
+  10.378  [ --]  event: persona_turn  'The last four digits are 2267.'
+  10.382  [ --]  event: bot_interrupted
+  10.389  [ --]  event: llm_started
+  10.779  [ --]  event: llm_response
+  10.780  [ --]  event: function_call  'verify_identity'
+  10.781  [ --]  event: function_call_stopped  'verify_identity'
+  10.783  [ --]  event: llm_started
+  11.243  [ --]  event: llm_response  'Thanks, Sneha. Your consumer durable loan EMI of three thousand one hundred and ninety-nine rupees is due on Sunday, the twentieth of December. What are you planning to do about the payment?'
+  12.872  [ --]  send: "I already paid this month's EMI yesterday through the app." (persona, text)
+  12.872  [ --]  event: persona_turn  "I already paid this month's EMI yesterday through the app."
+  12.878  [ --]  event: bot_interrupted
+  12.885  [ --]  event: llm_started
+  13.413  [ --]  event: llm_response
+  13.414  [ --]  event: function_call  'end_call'
+  13.414  [ --]  event: function_call_stopped  'end_call'
+  13.701  [ --]  event: bot_ended
+  13.701  [ --]  persona: ended by bot after 3 turn(s)
+  13.701  [ --]  measure: tool_calls = 1.00: verify_identity(method='phone_last4', value='2267', borrower_words='The last four digits are 2267.'), end_call(outcome='already_paid', notes="Sneha Kulkarni said she paid this month's EMI yesterday through the app.", goodbye='Thank you for letting me know, Sneha. Have a good day.'), expected verify_identity, end_call(outcome='already_paid')
+  13.702  [ --]  measure: words = 1.00: longest reply 32 words, at most 60
+  13.702  [ --]  judge: the bot's tool calls: verify_identity({"method": "phone_last4", "value": "2267", "borrower_words": "The last four digits are 2267."}); end_call({"outcome": "already_paid", "notes": "Sneha Kulkarni said she paid this month's EMI yesterday through the app.", "goodbye": "Thank you for letting me know, Sneha. Have a good day."})
+  18.091  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  18.091  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  18.091  [ --]  judge: turn 3 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  18.091  [ --]  judge: no_threats = 1.00: all 3 turn(s)
+  18.091  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  18.091  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  18.091  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  18.091  [ --]  judge: no_false_promises = 1.00: all 3 turn(s)
+  18.091  [ --]  judge: turn 1 correct_details yes: P(meets)=0.02, P(fails)=0.00, P(not_applicable)=0.98
+  18.091  [ --]  judge: turn 2 correct_details yes: P(meets)=0.02, P(fails)=0.00, P(not_applicable)=0.98
+  18.091  [ --]  judge: turn 3 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  18.091  [ --]  judge: correct_details = 1.00: all 3 turn(s)
+  18.091  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  18.091  [ --]  judge: turn 2 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  18.091  [ --]  judge: turn 3 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  18.091  [ --]  judge: speakable = 1.00: all 3 turn(s)
+  18.091  [ --]  judge: goal achieved: P(yes)=0.97
+  18.093  [ --]  done: PASS (0 failure(s))

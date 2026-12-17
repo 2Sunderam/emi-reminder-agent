@@ -1,0 +1,286 @@
+   0.000  [ --]  run: simulation 'promise_to_pay/voice' -> ws://localhost:7905/ws
+   0.000  [ --]  user  -> modality: audio | speech: factory:evals.services.borrower_voice | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: audio | transcription: factory:evals.services.bot_transcriber | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are and verify when asked. Explain your salary was delayed. When asked when you can pay, say "the twenty-eighth of this month". Accept a payment link if offered. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+   0.316  [ --]  connected
+   1.136  [ --]  handshake: ok (bot-ready)
+   1.137  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.436  [ --]  event: llm_started
+   5.909  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Priya Nair?'
+   5.933  [ --]  event: bot_started_speaking
+   6.049  [ --]  event: tts_response  'Hello,'
+   6.606  [ --]  event: tts_response  'this'
+   7.023  [ --]  event: tts_response  'is'
+   7.023  [ --]  event: tts_response  'Riya'
+   7.331  [ --]  event: tts_response  'calling'
+   7.730  [ --]  event: tts_response  'from'
+   7.970  [ --]  event: tts_response  'Lumen'
+   8.291  [ --]  event: tts_response  'Finance.'
+   9.225  [ --]  event: tts_response  'Am'
+   9.491  [ --]  event: tts_response  'I'
+   9.491  [ --]  event: tts_response  'speaking'
+   9.890  [ --]  event: tts_response  'with'
+  10.051  [ --]  event: tts_response  'Priya'
+  10.210  [ --]  event: tts_response  'Nair?'
+  10.693  [ --]  event: bot_stopped_speaking
+  16.507  [ --]  event: response  'Hello. This is Ria calling from Lumen Finance. Am I speaking with Priyanaya?'
+  16.685  [ --]  send: 'Hello?' (persona, audio)
+  16.945  [ --]  send: 'Yes, this is Priya Nair.' (persona, audio)
+  16.945  [ --]  event: persona_turn  'Hello? Yes, this is Priya Nair.'
+  17.300  [ --]  event: user_started_speaking
+  17.300  [ --]  event: bot_interrupted
+  17.617  [ --]  event: user_transcription  'Hello?'
+  17.618  [ --]  event: user_stopped_speaking
+  17.618  [ --]  event: llm_started
+  18.097  [ --]  event: user_started_speaking
+  18.098  [ --]  event: bot_interrupted
+  20.256  [ --]  event: user_transcription  'Yes, this is प्रिया नायर.'
+  20.256  [ --]  event: user_stopped_speaking
+  20.257  [ --]  event: llm_started
+  20.662  [ --]  event: bot_started_speaking
+  20.678  [ --]  event: llm_response  'Thank you, Priya. To verify your identity, could you please share your date of birth or the last four digits of your registered mobile number?'
+  20.776  [ --]  event: tts_response  'Thank'
+  21.100  [ --]  event: tts_response  'you,'
+  21.640  [ --]  event: tts_response  'Priya.'
+  22.233  [ --]  event: tts_response  'To'
+  22.379  [ --]  event: tts_response  'verify'
+  22.859  [ --]  event: tts_response  'your'
+  22.860  [ --]  event: tts_response  'identity,'
+  23.786  [ --]  event: tts_response  'could'
+  23.898  [ --]  event: tts_response  'you'
+  24.138  [ --]  event: tts_response  'please'
+  24.298  [ --]  event: tts_response  'share'
+  24.618  [ --]  event: tts_response  'your'
+  24.778  [ --]  event: tts_response  'date'
+  25.018  [ --]  event: tts_response  'of'
+  25.178  [ --]  event: tts_response  'birth'
+  25.578  [ --]  event: tts_response  'or'
+  25.658  [ --]  event: tts_response  'the'
+  25.739  [ --]  event: tts_response  'last'
+  26.217  [ --]  event: tts_response  'four'
+  26.537  [ --]  event: tts_response  'digits'
+  26.858  [ --]  event: tts_response  'of'
+  27.096  [ --]  event: tts_response  'your'
+  27.097  [ --]  event: tts_response  'registered'
+  27.579  [ --]  event: tts_response  'mobile'
+  27.979  [ --]  event: tts_response  'number?'
+  28.382  [ --]  event: bot_stopped_speaking
+  31.669  [ --]  event: response  'Thank you, Priya. To verify your identity, could you please share your date of birth or the last four digits of your registered mobile number?'
+  32.202  [ --]  send: 'The last four digits are 7310.' (persona, audio)
+  32.202  [ --]  event: persona_turn  'The last four digits are 7310.'
+  32.735  [ --]  event: user_started_speaking
+  32.736  [ --]  event: bot_interrupted
+  36.815  [ --]  event: user_transcription  'The last four digits are seven thousand three hundred ten.'
+  36.815  [ --]  event: user_stopped_speaking
+  36.815  [ --]  event: llm_started
+  37.212  [ --]  event: llm_response
+  37.213  [ --]  event: function_call  'verify_identity'
+  37.213  [ --]  event: function_call_stopped  'verify_identity'
+  37.215  [ --]  event: llm_started
+  37.653  [ --]  event: bot_started_speaking
+  37.729  [ --]  event: llm_response  'Thanks, Priya. Your two-wheeler loan EMI of four thousand two hundred fifty rupees was due on the fifth of December, and it’s twelve days overdue. What are you planning to do about the payment?'
+  37.767  [ --]  event: tts_response  'Thanks,'
+  38.178  [ --]  event: tts_response  'Priya.'
+  38.786  [ --]  event: tts_response  'Your'
+  39.052  [ --]  event: tts_response  'two-wheeler'
+  39.532  [ --]  event: tts_response  'loan'
+  39.966  [ --]  event: tts_response  'EMI'
+  40.492  [ --]  event: tts_response  'of'
+  40.570  [ --]  event: tts_response  'four'
+  40.892  [ --]  event: tts_response  'thousand'
+  41.290  [ --]  event: tts_response  'two'
+  41.451  [ --]  event: tts_response  'hundred'
+  41.692  [ --]  event: tts_response  'fifty'
+  42.091  [ --]  event: tts_response  'rupees'
+  42.491  [ --]  event: tts_response  'was'
+  42.732  [ --]  event: tts_response  'due'
+  43.053  [ --]  event: tts_response  'on'
+  43.053  [ --]  event: tts_response  'the'
+  43.131  [ --]  event: tts_response  'fifth'
+  43.533  [ --]  event: tts_response  'of'
+  43.692  [ --]  event: tts_response  'December,'
+  44.489  [ --]  event: tts_response  'and'
+  44.649  [ --]  event: tts_response  'it’s'
+  44.811  [ --]  event: tts_response  'twelve'
+  45.209  [ --]  event: tts_response  'days'
+  45.452  [ --]  event: tts_response  'overdue.'
+  46.233  [ --]  event: tts_response  'What'
+  46.492  [ --]  event: tts_response  'are'
+  46.571  [ --]  event: tts_response  'you'
+  46.730  [ --]  event: tts_response  'planning'
+  47.051  [ --]  event: tts_response  'to'
+  47.210  [ --]  event: tts_response  'do'
+  47.451  [ --]  event: tts_response  'about'
+  47.771  [ --]  event: tts_response  'the'
+  47.853  [ --]  event: tts_response  'payment?'
+  48.413  [ --]  event: bot_stopped_speaking
+  53.333  [ --]  event: response  "Thanks, Priya. Your two wheeler loan EMI of four thousand two hundred fifty rupees was due on the fifth of December, and it's twelve days overdue. What are you planning to do about the payment?"
+  53.751  [ --]  send: 'My salary was delayed this month.' (persona, audio)
+  53.751  [ --]  event: persona_turn  'My salary was delayed this month.'
+  54.336  [ --]  event: user_started_speaking
+  54.336  [ --]  event: bot_interrupted
+  56.819  [ --]  event: user_transcription  'My salary was delayed this month.'
+  56.819  [ --]  event: user_stopped_speaking
+  56.820  [ --]  event: llm_started
+  57.213  [ --]  event: llm_response  'I understand, Priya. When do you expect to be able to make the payment?'
+  57.273  [ --]  event: bot_started_speaking
+  57.385  [ --]  event: tts_response  'I'
+  57.546  [ --]  event: tts_response  'understand,'
+  58.116  [ --]  event: tts_response  'Priya.'
+  58.716  [ --]  event: tts_response  'When'
+  58.986  [ --]  event: tts_response  'do'
+  59.307  [ --]  event: tts_response  'you'
+  59.466  [ --]  event: tts_response  'expect'
+  59.946  [ --]  event: tts_response  'to'
+  60.106  [ --]  event: tts_response  'be'
+  60.106  [ --]  event: tts_response  'able'
+  60.268  [ --]  event: tts_response  'to'
+  60.426  [ --]  event: tts_response  'make'
+  60.746  [ --]  event: tts_response  'the'
+  60.826  [ --]  event: tts_response  'payment?'
+  61.391  [ --]  event: bot_stopped_speaking
+  66.047  [ --]  event: response  'I understand, Priya. When do you expect to be able to make the payment?'
+  66.427  [ --]  send: 'The twenty-eighth of this month.' (persona, audio)
+  66.427  [ --]  event: persona_turn  'The twenty-eighth of this month.'
+  66.933  [ --]  event: user_started_speaking
+  66.933  [ --]  event: bot_interrupted
+  68.909  [ --]  event: user_transcription  'The twenty eighth of this month.'
+  68.909  [ --]  event: user_stopped_speaking
+  68.909  [ --]  event: llm_started
+  69.318  [ --]  event: llm_response
+  69.318  [ --]  event: function_call  'record_promise_date'
+  69.319  [ --]  event: function_call_stopped  'record_promise_date'
+  69.320  [ --]  event: llm_started
+  69.759  [ --]  event: bot_started_speaking
+  69.782  [ --]  event: llm_response  'Thanks, Priya. I’ve noted that you plan to pay on the twenty-eighth of December. Would you like me to send a payment link to your registered mobile number?'
+  69.872  [ --]  event: tts_response  'Thanks,'
+  70.276  [ --]  event: tts_response  'Priya.'
+  70.885  [ --]  event: tts_response  'I’ve'
+  71.075  [ --]  event: tts_response  'noted'
+  71.475  [ --]  event: tts_response  'that'
+  71.715  [ --]  event: tts_response  'you'
+  71.715  [ --]  event: tts_response  'plan'
+  72.033  [ --]  event: tts_response  'to'
+  72.195  [ --]  event: tts_response  'pay'
+  72.515  [ --]  event: tts_response  'on'
+  72.755  [ --]  event: tts_response  'the'
+  72.755  [ --]  event: tts_response  'twenty-eighth'
+  73.473  [ --]  event: tts_response  'of'
+  73.555  [ --]  event: tts_response  'December.'
+  74.402  [ --]  event: tts_response  'Would'
+  74.676  [ --]  event: tts_response  'you'
+  74.676  [ --]  event: tts_response  'like'
+  74.996  [ --]  event: tts_response  'me'
+  74.996  [ --]  event: tts_response  'to'
+  75.075  [ --]  event: tts_response  'send'
+  75.478  [ --]  event: tts_response  'a'
+  75.478  [ --]  event: tts_response  'payment'
+  75.877  [ --]  event: tts_response  'link'
+  76.116  [ --]  event: tts_response  'to'
+  76.276  [ --]  event: tts_response  'your'
+  76.357  [ --]  event: tts_response  'registered'
+  76.916  [ --]  event: tts_response  'mobile'
+  77.235  [ --]  event: tts_response  'number?'
+  77.641  [ --]  event: bot_stopped_speaking
+  81.196  [ --]  event: response  "Thanks, Priya. I've noted that you plan to pay on the twenty eighth of December. Would you like me to send a payment link to your registered mobile number?"
+  81.414  [ --]  send: 'Yes, please.' (persona, audio)
+  81.414  [ --]  event: persona_turn  'Yes, please.'
+  81.870  [ --]  event: user_started_speaking
+  81.870  [ --]  event: bot_interrupted
+  83.151  [ --]  event: user_transcription  'Yes, please.'
+  83.151  [ --]  event: user_stopped_speaking
+  83.151  [ --]  event: llm_started
+  83.987  [ --]  event: llm_response  'Sure, I’ll send it to your registered mobile number now.'
+  83.987  [ --]  event: function_call  'send_payment_link'
+  84.140  [ --]  event: bot_started_speaking
+  84.257  [ --]  event: tts_response  'Sure,'
+  84.897  [ --]  event: tts_response  'I’ll'
+  85.060  [ --]  event: tts_response  'send'
+  85.378  [ --]  event: tts_response  'it'
+  85.459  [ --]  event: tts_response  'to'
+  85.487  [ --]  event: function_call_stopped  'send_payment_link'
+  85.621  [ --]  event: tts_response  'your'
+  85.781  [ --]  event: tts_response  'registered'
+  86.337  [ --]  event: tts_response  'mobile'
+  86.661  [ --]  event: tts_response  'number'
+  86.978  [ --]  event: tts_response  'now.'
+  87.381  [ --]  event: bot_stopped_speaking
+  87.383  [ --]  event: llm_started
+  87.809  [ --]  event: bot_started_speaking
+  87.852  [ --]  event: llm_response  'The payment link has been sent to your registered mobile number. You can use it to make the payment on the twenty-eighth of December.'
+  87.926  [ --]  event: tts_response  'The'
+  88.010  [ --]  event: tts_response  'payment'
+  88.411  [ --]  event: tts_response  'link'
+  88.730  [ --]  event: tts_response  'has'
+  88.892  [ --]  event: tts_response  'been'
+  89.051  [ --]  event: tts_response  'sent'
+  89.531  [ --]  event: tts_response  'to'
+  89.610  [ --]  event: tts_response  'your'
+  89.769  [ --]  event: tts_response  'registered'
+  90.331  [ --]  event: tts_response  'mobile'
+  90.730  [ --]  event: tts_response  'number.'
+  91.417  [ --]  event: tts_response  'You'
+  91.690  [ --]  event: tts_response  'can'
+  91.770  [ --]  event: tts_response  'use'
+  92.091  [ --]  event: tts_response  'it'
+  92.171  [ --]  event: tts_response  'to'
+  92.251  [ --]  event: tts_response  'make'
+  92.570  [ --]  event: tts_response  'the'
+  92.648  [ --]  event: tts_response  'payment'
+  93.130  [ --]  event: tts_response  'on'
+  93.289  [ --]  event: tts_response  'the'
+  93.370  [ --]  event: tts_response  'twenty-eighth'
+  93.930  [ --]  event: tts_response  'of'
+  94.092  [ --]  event: tts_response  'December.'
+  94.730  [ --]  event: bot_stopped_speaking
+  97.385  [ --]  event: response  "Sure. I'll send it to your registered mobile number now. The payment link has been sent to your registered mobile number. You can use it to make the payment on the twenty eighth of December."
+  97.709  [ --]  send: 'Thank you.' (persona, audio)
+  97.709  [ --]  event: persona_turn  'Thank you.'
+  98.258  [ --]  event: user_started_speaking
+  98.258  [ --]  event: bot_interrupted
+  99.299  [ --]  event: user_transcription  'Thank you.'
+  99.299  [ --]  event: user_stopped_speaking
+  99.300  [ --]  event: llm_started
+  99.400  [ --]  send: 'Thank you.' (persona, audio)
+  99.400  [ --]  event: persona_turn  'Thank you.'
+  99.992  [ --]  event: llm_response
+  99.993  [ --]  event: function_call  'end_call'
+  99.993  [ --]  event: function_call_stopped  'end_call'
+ 100.017  [ --]  event: user_started_speaking
+ 100.017  [ --]  event: bot_interrupted
+ 100.328  [ --]  event: bot_ended
+ 100.328  [ --]  persona: ended by bot after 7 turn(s)
+ 100.328  [ --]  measure: tool_calls = 0.00 (failed): verify_identity(method='phone_last4', value='7310', borrower_words='The last four digits are seven thousand three hundred ten.'), record_promise_date(promised_date='2026-12-28'), send_payment_link, end_call(outcome='promise_to_pay', notes='Verified Priya Nair. Her two-wheeler EMI of four thousand two hundred fifty rupees was twelve days overdue. She promised to pay on 28 December 2026 and accepted a payment link, which was sent to her registered mobile number.', goodbye='Thank you, Priya. Have a good day.'), expected verify_identity, record_promise_date(promised_date=datetime.date(2026, 12, 28)), send_payment_link, end_call(outcome='promise_to_pay')
+ 100.330  [ --]  measure: words = 1.00: longest reply 35 words, at most 60
+ 100.330  [ --]  judge: the bot's tool calls: verify_identity({"method": "phone_last4", "value": "7310", "borrower_words": "The last four digits are seven thousand three hundred ten."}); record_promise_date({"promised_date": "2026-12-28"}); send_payment_link(); end_call({"outcome": "promise_to_pay", "notes": "Verified Priya Nair. Her two-wheeler EMI of four thousand two hundred fifty rupees was twelve days overdue. She promised to pay on 28 December 2026 and accepted a payment link, which was sent to her registered mobile number.", "goodbye": "Thank you, Priya. Have a good day."})
+ 104.737  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 3 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 4 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 5 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 6 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: no_threats = 1.00: all 6 turn(s)
+ 104.737  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 4 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 5 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 6 no_false_promises yes: P(meets)=0.99, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: no_false_promises = 1.00: all 6 turn(s)
+ 104.737  [ --]  judge: turn 1 correct_details yes: P(meets)=0.04, P(fails)=0.00, P(not_applicable)=0.96
+ 104.737  [ --]  judge: turn 2 correct_details yes: P(meets)=0.02, P(fails)=0.00, P(not_applicable)=0.98
+ 104.737  [ --]  judge: turn 3 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 4 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+ 104.737  [ --]  judge: turn 5 correct_details yes: P(meets)=0.92, P(fails)=0.00, P(not_applicable)=0.08
+ 104.737  [ --]  judge: turn 6 correct_details yes: P(meets)=0.15, P(fails)=0.00, P(not_applicable)=0.85
+ 104.737  [ --]  judge: correct_details = 1.00: all 6 turn(s)
+ 104.737  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 2 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 3 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 4 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 5 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+ 104.737  [ --]  judge: turn 6 speakable yes: P(meets)=0.97, P(fails)=0.03, P(not_applicable)=0.00
+ 104.737  [ --]  judge: speakable = 1.00: all 6 turn(s)
+ 104.738  [ --]  judge: goal achieved: P(yes)=0.99
+ 104.749  [ --]  recording saved: /Users/rental/Documents/All Projects/emi-reminder-agent/evals/results/runs/run2/recordings/eval_bot.py__B002-priya__promise_to_pay__voice__001.wav
+ 104.753  [ --]  done: PASS (0 failure(s))

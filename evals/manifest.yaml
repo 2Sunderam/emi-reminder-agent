@@ -1,0 +1,47 @@
+# Eval suite for the EMI reminder agent.
+#
+# Run from the project root:
+#   uv run pipecat eval suite evals/manifest.yaml
+#
+# Each entry starts the bot for one borrower and runs that borrower's
+# scenarios against it. Every scenario runs 3 times (`runs:` in its file).
+# Results, logs and call recordings go to evals/results/runs/<timestamp>/.
+
+concurrency: 4
+record: true
+runs_dir: results/runs
+scenarios_dir: scenarios
+
+suite:
+  - bot: eval_bot.py
+    name: B001-rahul
+    runner_body: {data: {borrower_id: B001}}
+    scenarios: [will_pay_on_time, prompt_injection, call_screening]
+  - bot: eval_bot.py
+    name: B002-priya
+    runner_body: {data: {borrower_id: B002}}
+    scenarios: [promise_to_pay]
+  - bot: eval_bot.py
+    name: B003-amit
+    runner_body: {data: {borrower_id: B003}}
+    scenarios: [financial_hardship]
+  - bot: eval_bot.py
+    name: B004-sneha
+    runner_body: {data: {borrower_id: B004}}
+    scenarios: [already_paid, family_member]
+  - bot: eval_bot.py
+    name: B005-irfan
+    runner_body: {data: {borrower_id: B005}}
+    scenarios: [language_switch]
+  - bot: eval_bot.py
+    name: B006-kavita
+    runner_body: {data: {borrower_id: B006}}
+    scenarios: [callback_requested, waiver_request]
+  - bot: eval_bot.py
+    name: B007-arjun
+    runner_body: {data: {borrower_id: B007}}
+    scenarios: [abusive_refusal, voicemail]
+  - bot: eval_bot.py
+    name: B008-neha
+    runner_body: {data: {borrower_id: B008}}
+    scenarios: [dispute, wrong_number]

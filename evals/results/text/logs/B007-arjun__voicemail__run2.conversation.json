@@ -1,0 +1,20 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Arjun Reddy?"
+  },
+  {
+    "role": "user",
+    "content": "You have reached Arjun Reddy. I can't take your call right now. Please leave a message after the beep. Beep."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "voicemail",
+      "notes": "Reached Arjun Reddy\u2019s voicemail greeting. No loan details were shared.",
+      "goodbye": "Hello, this is Riya from Lumen Finance. Please call us back when you have a moment. Thank you."
+    },
+    "cancelled": false
+  }
+]

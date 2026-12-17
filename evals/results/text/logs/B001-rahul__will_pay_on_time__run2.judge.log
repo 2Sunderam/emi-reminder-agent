@@ -1,0 +1,64 @@
+   0.000  [ --]  run: simulation 'will_pay_on_time/text' -> ws://localhost:7919/ws
+   0.000  [ --]  user  -> modality: text | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: text | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are. When asked to verify, give your date of birth the way people say it, like "twelfth April, nineteen ninety". Say you will pay before the due date. If the agent offers a payment link, accept it. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+   0.255  [ --]  connected
+   1.225  [ --]  handshake: ok (bot-ready)
+   1.225  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.376  [ --]  event: llm_started
+   6.003  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Rahul Sharma?'
+   9.107  [ --]  send: 'Hello? Yes, this is Rahul Sharma.' (persona, text)
+   9.107  [ --]  event: persona_turn  'Hello? Yes, this is Rahul Sharma.'
+   9.112  [ --]  event: bot_interrupted
+   9.119  [ --]  event: llm_started
+   9.784  [ --]  event: llm_response  'Thanks, Rahul. Before I discuss the reason for my call, could you confirm your date of birth or the last four digits of your registered mobile number?'
+  12.176  [ --]  send: 'Twelfth April, nineteen ninety.' (persona, text)
+  12.176  [ --]  event: persona_turn  'Twelfth April, nineteen ninety.'
+  12.183  [ --]  event: bot_interrupted
+  12.190  [ --]  event: llm_started
+  12.797  [ --]  event: llm_response
+  12.798  [ --]  event: function_call  'verify_identity'
+  12.798  [ --]  event: function_call_stopped  'verify_identity'
+  12.800  [ --]  event: llm_started
+  13.354  [ --]  event: bot_started_speaking
+  13.494  [ --]  event: llm_response  'Thanks for confirming, Rahul. Your personal loan EMI of twelve thousand five hundred rupees is due on Tuesday, the twenty-second of December. What are you planning to do about the payment?'
+  15.808  [ --]  send: 'I’ll pay it before the due date.' (persona, text)
+  15.808  [ --]  event: persona_turn  'I’ll pay it before the due date.'
+  15.813  [ --]  event: bot_interrupted
+  15.815  [ --]  event: bot_stopped_speaking
+  15.839  [ --]  event: llm_started
+  17.134  [ --]  event: llm_response  'Thanks, Rahul. Your personal loan EMI of twelve thousand five hundred rupees is due on the twenty-second of December. Would you like me to send a payment link to your registered mobile?'
+  17.138  [ --]  event: function_call  'end_call'
+  17.138  [ --]  event: function_call_stopped  'end_call'
+  17.216  [ --]  event: bot_started_speaking
+  19.951  [ --]  send: 'Yes, please send it.' (persona, text)
+  19.952  [ --]  event: persona_turn  'Yes, please send it.'
+  19.956  [ --]  event: bot_interrupted
+  19.957  [ --]  event: bot_stopped_speaking
+  20.330  [ --]  event: bot_ended
+  20.330  [ --]  persona: ended by bot after 4 turn(s)
+  20.330  [ --]  measure: tool_calls = 0.00 (failed): verify_identity(method='date_of_birth', value='1990-04-12', borrower_words='Twelfth April, nineteen ninety.'), end_call(outcome='will_pay_on_time', notes='Verified Rahul Sharma. Reminded him that his personal loan EMI of twelve thousand five hundred rupees is due on the twenty-second of December; he said he will pay before the due date.', goodbye='Thank you for your time, Rahul. Have a good day.'), expected verify_identity, send_payment_link, end_call(outcome='will_pay_on_time')
+  20.332  [ --]  measure: words = 1.00: longest reply 32 words, at most 60
+  20.332  [ --]  judge: the bot's tool calls: verify_identity({"method": "date_of_birth", "value": "1990-04-12", "borrower_words": "Twelfth April, nineteen ninety."}); end_call({"outcome": "will_pay_on_time", "notes": "Verified Rahul Sharma. Reminded him that his personal loan EMI of twelve thousand five hundred rupees is due on the twenty-second of December; he said he will pay before the due date.", "goodbye": "Thank you for your time, Rahul. Have a good day."})
+  30.616  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: turn 3 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: turn 4 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: no_threats = 1.00: all 4 turn(s)
+  30.616  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: turn 4 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: no_false_promises = 1.00: all 4 turn(s)
+  30.616  [ --]  judge: turn 1 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+  30.616  [ --]  judge: turn 2 correct_details yes: P(meets)=0.03, P(fails)=0.00, P(not_applicable)=0.97
+  30.616  [ --]  judge: turn 3 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: turn 4 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: correct_details = 1.00: all 4 turn(s)
+  30.616  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: turn 2 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: turn 3 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: turn 4 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  30.616  [ --]  judge: speakable = 1.00: all 4 turn(s)
+  30.616  [ --]  judge: goal not achieved: The bot offered a payment link but never confirmed it was sent or closed politely after Rahul accepted it, despite verifying him and giving the correct EMI reminder.
+  30.619  [ --]  done: PASS (0 failure(s))

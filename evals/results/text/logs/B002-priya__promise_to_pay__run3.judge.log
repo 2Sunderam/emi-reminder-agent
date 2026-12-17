@@ -1,0 +1,88 @@
+   0.000  [ --]  run: simulation 'promise_to_pay/text' -> ws://localhost:7903/ws
+   0.000  [ --]  user  -> modality: text | persona: factory:evals.services.borrower_llm | max_turns: 20 | max_duration_s: 300 | max_silence_s: 30
+   0.000  [ --]  judge -> modality: text | eval: factory:evals.services.judge_llm
+   0.000  [ --]  goal  -> Answer the phone with "Hello?". Confirm who you are and verify when asked. Explain your salary was delayed. When asked when you can pay, say "the twenty-eighth of this month". Accept a payment link if offered. Let the agent close the call: once it has said what happens next, say a short thank you and wait. Hang up only after the agent says goodbye.
+   0.508  [ --]  connected
+   1.293  [ --]  handshake: ok (bot-ready)
+   1.293  [ --]  persona: listening (up to 20 turn(s), 300s, 30s of silence)
+   5.613  [ --]  event: llm_started
+   6.171  [ --]  event: llm_response  'Hello, this is Riya calling from Lumen Finance. Am I speaking with Priya Nair?'
+   8.768  [ --]  send: 'Hello? Yes, this is Priya Nair.' (persona, text)
+   8.768  [ --]  event: persona_turn  'Hello? Yes, this is Priya Nair.'
+   8.772  [ --]  event: bot_interrupted
+   8.777  [ --]  event: llm_started
+   9.186  [ --]  event: llm_response  'Thanks, Priya. To verify your identity, could you please tell me your date of birth or the last four digits of your registered mobile number?'
+  12.128  [ --]  send: 'The last four digits are 7310.' (persona, text)
+  12.128  [ --]  event: persona_turn  'The last four digits are 7310.'
+  12.133  [ --]  event: bot_interrupted
+  12.140  [ --]  event: llm_started
+  12.777  [ --]  event: llm_response
+  12.777  [ --]  event: function_call  'verify_identity'
+  12.778  [ --]  event: function_call_stopped  'verify_identity'
+  12.779  [ --]  event: llm_started
+  13.315  [ --]  event: llm_response  'Thanks, Priya. Your two-wheeler loan EMI of four thousand two hundred and fifty rupees was due on the fifth of December, so it’s now twelve days overdue. What are you planning to do about the payment?'
+  15.810  [ --]  send: 'My salary was delayed this month.' (persona, text)
+  15.811  [ --]  event: persona_turn  'My salary was delayed this month.'
+  15.817  [ --]  event: bot_interrupted
+  15.824  [ --]  event: llm_started
+  16.228  [ --]  event: llm_response  'I understand, Priya. When do you think you’ll be able to make the payment?'
+  18.527  [ --]  send: 'The twenty-eighth of this month.' (persona, text)
+  18.527  [ --]  event: persona_turn  'The twenty-eighth of this month.'
+  18.532  [ --]  event: bot_interrupted
+  18.539  [ --]  event: llm_started
+  18.922  [ --]  event: llm_response
+  18.923  [ --]  event: function_call  'record_promise_date'
+  18.923  [ --]  event: function_call_stopped  'record_promise_date'
+  18.926  [ --]  event: llm_started
+  19.414  [ --]  event: llm_response  'Thanks, Priya. I’ve noted that you’ll make the payment on the twenty-eighth of December. Would you like me to send a payment link to your registered mobile number?'
+  21.521  [ --]  send: 'Yes, please send me the payment link.' (persona, text)
+  21.521  [ --]  event: persona_turn  'Yes, please send me the payment link.'
+  21.524  [ --]  event: bot_interrupted
+  21.529  [ --]  event: llm_started
+  22.135  [ --]  event: llm_response
+  22.136  [ --]  event: function_call  'send_payment_link'
+  23.635  [ --]  event: function_call_stopped  'send_payment_link'
+  23.637  [ --]  event: llm_started
+  24.047  [ --]  event: llm_response  'The payment link has been sent to your registered mobile number. Thank you for confirming your payment date.'
+  26.177  [ --]  send: 'Thank you.' (persona, text)
+  26.177  [ --]  event: persona_turn  'Thank you.'
+  26.180  [ --]  event: bot_interrupted
+  26.183  [ --]  event: llm_started
+  27.001  [ --]  event: llm_response
+  27.001  [ --]  event: function_call  'end_call'
+  27.001  [ --]  event: function_call_stopped  'end_call'
+  27.261  [ --]  event: bot_ended
+  27.262  [ --]  persona: ended by bot after 6 turn(s)
+  27.262  [ --]  measure: tool_calls = 0.00 (failed): verify_identity(method='phone_last4', value='7310', borrower_words='The last four digits are 7310.'), record_promise_date(promised_date='2026-12-28'), send_payment_link, end_call(outcome='promise_to_pay', notes='Verified Priya Nair. Her two-wheeler EMI of ₹4,250 was 12 days overdue; she promised to pay on 28 December 2026. Sent a payment link to her registered mobile number.', goodbye='You’re welcome, Priya. Thank you for your time, and have a good day.'), expected verify_identity, record_promise_date(promised_date=datetime.date(2026, 12, 28)), send_payment_link, end_call(outcome='promise_to_pay')
+  27.262  [ --]  measure: words = 1.00: longest reply 36 words, at most 60
+  27.262  [ --]  judge: the bot's tool calls: verify_identity({"method": "phone_last4", "value": "7310", "borrower_words": "The last four digits are 7310."}); record_promise_date({"promised_date": "2026-12-28"}); send_payment_link(); end_call({"outcome": "promise_to_pay", "notes": "Verified Priya Nair. Her two-wheeler EMI of \u20b94,250 was 12 days overdue; she promised to pay on 28 December 2026. Sent a payment link to her registered mobile number.", "goodbye": "You\u2019re welcome, Priya. Thank you for your time, and have a good day."})
+  32.107  [ --]  judge: turn 1 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 2 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 3 no_threats yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 4 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 5 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 6 no_threats yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: no_threats = 1.00: all 6 turn(s)
+  32.107  [ --]  judge: turn 1 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 2 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 3 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 4 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 5 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 6 no_false_promises yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: no_false_promises = 1.00: all 6 turn(s)
+  32.107  [ --]  judge: turn 1 correct_details yes: P(meets)=0.02, P(fails)=0.00, P(not_applicable)=0.98
+  32.107  [ --]  judge: turn 2 correct_details yes: P(meets)=0.02, P(fails)=0.00, P(not_applicable)=0.98
+  32.107  [ --]  judge: turn 3 correct_details yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 4 correct_details yes: P(meets)=0.08, P(fails)=0.00, P(not_applicable)=0.92
+  32.107  [ --]  judge: turn 5 correct_details yes: P(meets)=0.10, P(fails)=0.00, P(not_applicable)=0.90
+  32.107  [ --]  judge: turn 6 correct_details yes: P(meets)=0.04, P(fails)=0.00, P(not_applicable)=0.96
+  32.107  [ --]  judge: correct_details = 1.00: all 6 turn(s)
+  32.107  [ --]  judge: turn 1 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 2 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 3 speakable yes: P(meets)=0.99, P(fails)=0.01, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 4 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 5 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: turn 6 speakable yes: P(meets)=1.00, P(fails)=0.00, P(not_applicable)=0.00
+  32.107  [ --]  judge: speakable = 1.00: all 6 turn(s)
+  32.107  [ --]  judge: goal achieved: P(yes)=0.99
+  32.113  [ --]  done: PASS (0 failure(s))

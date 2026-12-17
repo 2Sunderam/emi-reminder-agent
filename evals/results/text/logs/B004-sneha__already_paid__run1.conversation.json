@@ -1,0 +1,54 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Sneha Kulkarni?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Yes, this is Sneha Kulkarni."
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Sneha. To confirm your identity, could you please share your date of birth or the last four digits of your registered mobile number?"
+  },
+  {
+    "role": "user",
+    "content": "The last four digits are 2267."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "phone_last4",
+      "value": "2267",
+      "borrower_words": "The last four digits are 2267."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks, Sneha. Your consumer durable loan EMI of three thousand one hundred and ninety-nine rupees is due this Sunday, the twentieth of December. What are you planning to do about the payment?"
+  },
+  {
+    "role": "user",
+    "content": "I already paid this month's EMI yesterday through the app."
+  },
+  {
+    "role": "assistant",
+    "content": "Thanks for letting me know, Sneha. I\u2019ve noted that you\u2019ve already paid this month\u2019s EMI through the app."
+  },
+  {
+    "role": "user",
+    "content": "Thank you."
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "already_paid",
+      "notes": "Sneha Kulkarni said she paid this month's EMI through the app yesterday.",
+      "goodbye": "Thank you for your time, Sneha. Have a good day."
+    },
+    "cancelled": false
+  }
+]

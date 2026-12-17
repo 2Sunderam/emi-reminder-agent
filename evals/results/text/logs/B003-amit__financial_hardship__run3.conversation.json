@@ -1,0 +1,47 @@
+[
+  {
+    "role": "assistant",
+    "content": "Hello, this is Riya calling from Lumen Finance. Am I speaking with Amit Verma?"
+  },
+  {
+    "role": "user",
+    "content": "Hello? Haan, main Amit Verma bol raha hoon."
+  },
+  {
+    "role": "assistant",
+    "content": "\u091c\u0940 \u0905\u092e\u093f\u0924 \u091c\u0940\u0964 \u0906\u092a\u0915\u0940 \u092a\u0939\u091a\u093e\u0928 verify \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f, \u0915\u0943\u092a\u092f\u093e \u0905\u092a\u0928\u0940 date of birth \u092f\u093e registered mobile number \u0915\u0947 \u0906\u0916\u093f\u0930\u0940 \u091a\u093e\u0930 \u0905\u0902\u0915 \u092c\u0924\u093e\u0907\u090f\u0964"
+  },
+  {
+    "role": "user",
+    "content": "Mere registered mobile number ke aakhiri chaar \u0905\u0902\u0915 9054 hain."
+  },
+  {
+    "role": "tool_call",
+    "name": "verify_identity",
+    "arguments": {
+      "method": "phone_last4",
+      "value": "9054",
+      "borrower_words": "Mere registered mobile number ke aakhiri chaar \u0905\u0902\u0915 9054 hain."
+    },
+    "cancelled": false
+  },
+  {
+    "role": "assistant",
+    "content": "\u0927\u0928\u094d\u092f\u0935\u093e\u0926, \u0905\u092e\u093f\u0924 \u091c\u0940\u0964 \u0906\u092a\u0915\u0947 home loan \u0915\u0940 \u0909\u0928\u0924\u093e\u0932\u0940\u0938 \u0939\u091c\u093c\u093e\u0930 \u0928\u094c \u0938\u094c \u0930\u0941\u092a\u092f\u0947 \u0915\u0940 EMI \u0905\u091f\u094d\u0920\u093e\u0908\u0938 \u0928\u0935\u0902\u092c\u0930 \u0915\u094b due \u0925\u0940 \u0914\u0930 \u0905\u092c \u0909\u0928\u094d\u0928\u0940\u0938 \u0926\u093f\u0928 overdue \u0939\u0948\u0964 \u0906\u092a payment \u0915\u092c \u0924\u0915 \u0915\u0930 \u092a\u093e\u090f\u0901\u0917\u0947?"
+  },
+  {
+    "role": "user",
+    "content": "Meri job pichhle mahine chali gayi thi, isliye main is mahine ki EMI nahi bhar paaunga. Kya kuch ho sakta hai?"
+  },
+  {
+    "role": "tool_call",
+    "name": "end_call",
+    "arguments": {
+      "outcome": "financial_hardship",
+      "notes": "Borrower said he lost his job last month and cannot pay this month's EMI. He asked whether anything can be done; advised a colleague will call to discuss options.",
+      "goodbye": "\u092e\u0948\u0902 \u0938\u092e\u091d \u0938\u0915\u0924\u0940 \u0939\u0942\u0901, \u0905\u092e\u093f\u0924 \u091c\u0940\u0964 \u0939\u092e\u093e\u0930\u0940 \u091f\u0940\u092e \u0938\u0947 \u090f\u0915 colleague \u0906\u092a\u0915\u094b options \u092a\u0930 \u092c\u093e\u0924 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f call \u0915\u0930\u0947\u0902\u0917\u0947\u0964 \u0905\u092a\u0928\u093e \u0927\u094d\u092f\u093e\u0928 \u0930\u0916\u093f\u090f\u0964",
+      "escalate_to_human": true
+    },
+    "cancelled": false
+  }
+]
