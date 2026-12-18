@@ -162,6 +162,18 @@ def closing_question_state(context: LLMContext) -> str:
     return "answered" if replied else "waiting"
 
 
+def last_borrower_message(context: LLMContext) -> str:
+    """The text of the borrower's most recent message, or "" if there is none."""
+    return next(
+        (
+            _message_text(message)
+            for message in reversed(context.get_messages())
+            if isinstance(message, dict) and message.get("role") == "user" and _message_text(message).strip()
+        ),
+        "",
+    )
+
+
 def default_goodbye(context: LLMContext, borrower: dict) -> str:
     """A closing line for when the LLM calls end_call without one, in Hindi if
     the agent's last reply was in Hindi, otherwise in English."""
@@ -431,6 +443,20 @@ async def end_call(
     # the question. A normal call ends only once the borrower has answered it.
     if outcome in OUTCOMES_NEEDING_CLOSING_QUESTION:
         closing = closing_question_state(params.context)
+        # The text of the reply that calls end_call is not in the context yet.
+        # So if the borrower's last message is a question, the LLM is answering
+        # it in this same reply, and must wait for what they say next.
+        if closing == "answered" and last_borrower_message(params.context).rstrip().endswith("?"):
+            logger.info("Refused end_call: the borrower's last message was a question")
+            await params.result_callback(
+                {
+                    "recorded": False,
+                    "reason": "Do not end yet. If you have answered their question and asked "
+                    "whether there is anything else, say nothing more and wait for their reply.",
+                },
+                properties=FunctionCallResultProperties(run_llm=False),
+            )
+            return
         if closing == "waiting":
             logger.info("Refused end_call: waiting for the reply to 'anything else?'")
             # The question is being spoken now, so the LLM stays quiet and waits.
