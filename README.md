@@ -8,6 +8,53 @@ It speaks English, Hindi, and the mix of the two that most Indian borrowers actu
 
 Calls run in the browser. There is no phone line: you play the borrower through your mic.
 
+## Demo
+
+Video: https://www.loom.com/share/d806a926cc3a417f922f0260914abbcb
+
+Three live calls, with the borrower played by me through the mic:
+
+1. **Rahul Sharma (B001)**: salary is late, so he promises to pay on the 28th and asks for the payment link.
+2. **Amit Verma (B003)**: switches to Hindi, has lost his job, and asks whether the late fees can be waived.
+3. **Arjun Reddy (B007)**: angry about repeated calls, abusive, and refuses to pay.
+
+The outcomes the agent saved to `data/call_outcomes.json` for these three calls:
+
+```json
+[
+  {
+    "borrower_id": "B001",
+    "verified": true,
+    "outcome": "promise_to_pay",
+    "promise_to_pay_date": "2026-12-28",
+    "payment_link_sent": true,
+    "escalate_to_human": false,
+    "notes": "Rahul Sharma verified identity. He said his salary will arrive late and promised to pay the personal loan EMI on Monday, 28 December 2026. Payment link sent to registered mobile; borrower had no further requests.",
+    "recorded_at": "2026-12-18T14:29:22"
+  },
+  {
+    "borrower_id": "B003",
+    "verified": true,
+    "outcome": "financial_hardship",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Amit said he lost his job last month and cannot make this month's payment. Asked whether late fees could be waived; told him I cannot approve a waiver, but a colleague can discuss it with him. Team follow-up needed.",
+    "recorded_at": "2026-12-18T14:31:30"
+  },
+  {
+    "borrower_id": "B007",
+    "verified": true,
+    "outcome": "refused_to_pay",
+    "promise_to_pay_date": null,
+    "payment_link_sent": false,
+    "escalate_to_human": true,
+    "notes": "Arjun Reddy was verified. He was upset about repeated calls, used abusive language, and refused to pay the overdue personal loan EMI of twenty-one thousand rupees. A senior colleague should contact him about the matter.",
+    "recorded_at": "2026-12-18T14:34:03"
+  }
+]
+```
+
 ## Run the agent
 
 Requires Python 3.12+, [uv](https://docs.astral.sh/uv/), and API keys for Deepgram, OpenAI

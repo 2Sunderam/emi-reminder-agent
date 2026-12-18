@@ -131,6 +131,56 @@ def agent_mentioned(context: LLMContext, words: list[str]) -> bool:
     )
 
 
+# Outcomes of a normal conversation. Before ending one of these, the agent must
+# ask whether there is anything else and hear the borrower's reply.
+OUTCOMES_NEEDING_CLOSING_QUESTION = {
+    "will_pay_on_time",
+    "already_paid",
+    "promise_to_pay",
+    "financial_hardship",
+    "dispute",
+}
+CLOSING_QUESTION_WORDS = ["anything else", "any other question", "कुछ और", "और कुछ", "और कोई"]
+
+
+def closing_question_state(context: LLMContext) -> str:
+    """Whether the agent has asked "anything else?": "not_asked", "waiting" for
+    the borrower's reply, or "answered"."""
+    messages = [m for m in context.get_messages() if isinstance(m, dict)]
+    asked_at = None
+    for index, message in enumerate(messages):
+        if message.get("role") == "assistant" and any(
+            word in _message_text(message).lower() for word in CLOSING_QUESTION_WORDS
+        ):
+            asked_at = index
+    if asked_at is None:
+        return "not_asked"
+    replied = any(
+        message.get("role") == "user" and _message_text(message).strip()
+        for message in messages[asked_at + 1 :]
+    )
+    return "answered" if replied else "waiting"
+
+
+def default_goodbye(context: LLMContext, borrower: dict) -> str:
+    """A closing line for when the LLM calls end_call without one, in Hindi if
+    the agent's last reply was in Hindi, otherwise in English."""
+    name = borrower["name"].split()[0]
+    last_reply = next(
+        (
+            _message_text(message)
+            for message in reversed(context.get_messages())
+            if isinstance(message, dict)
+            and message.get("role") == "assistant"
+            and _message_text(message)
+        ),
+        "",
+    )
+    if any("\u0900" <= char <= "\u097f" for char in last_reply):
+        return f"आपके समय के लिए धन्यवाद, {name} जी। आपका दिन शुभ हो।"
+    return f"Thank you for your time, {name}. Have a good day."
+
+
 def _loan_details(borrower: dict) -> dict:
     due_date = date.fromisoformat(borrower["due_date"])
     overdue_days = database.days_overdue(borrower)
@@ -238,7 +288,10 @@ async def verify_identity(params: FunctionCallParams, method: str, value: str, b
 async def send_payment_link(params: FunctionCallParams):
     """Send a payment link to the borrower's registered mobile number by SMS.
 
-    Only call this after the borrower is verified and has agreed to receive it.
+    Only call this after the borrower is verified and has said yes to receiving
+    it. In the reply that calls this tool, say only a short line, such as
+    "Sure, sending it to you now." Once the result comes back, tell them it
+    has been sent.
     """
     session: CallSession = params.app_resources
 
@@ -262,8 +315,11 @@ async def send_payment_link(params: FunctionCallParams):
 async def record_promise_date(params: FunctionCallParams, promised_date: str):
     """Save the date the borrower has promised to pay by.
 
-    Call this as soon as the borrower names a payment date, before confirming
-    it back to them.
+    Call this only when the borrower's last message names a specific payment
+    date. Never guess a date, and never call it before they have said one.
+    In the reply that calls this tool, say only a short holding line, such as
+    "One moment, let me note that down." Once the result comes back, confirm
+    the date back to them and offer the payment link.
 
     Args:
         promised_date: The date in YYYY-MM-DD format, converted from however
@@ -315,17 +371,24 @@ async def end_call(
     params: FunctionCallParams,
     outcome: str,
     notes: str,
-    goodbye: str,
+    goodbye: str = "",
     escalate_to_human: bool = False,
 ):
-    """Say a closing line, record the outcome of the call and hang up.
+    """Record the outcome of the call, say the goodbye and hang up.
+
+    Call this only when the conversation is finished: the borrower has answered
+    your last question, nothing is left to discuss, and they have heard what
+    happens next. Never call it in a reply that asks the borrower a question or
+    offers them something, and never while you are waiting for their answer,
+    for example right after offering the payment link.
 
     The goodbye is spoken for you, so do not also write it in your reply.
 
     Args:
         goodbye: The last thing to say before hanging up, in the language of
             the call. One or two short sentences, for example "Thank you for
-            your time, Rahul ji. Have a good day."
+            your time, Rahul ji. Have a good day." If left out, a
+            standard goodbye is spoken.
         outcome: One of: will_pay_on_time, already_paid, promise_to_pay,
             financial_hardship, dispute, wrong_number, family_member_answered,
             callback_requested, borrower_ended_call, verification_failed,
@@ -362,6 +425,30 @@ async def end_call(
             properties=FunctionCallResultProperties(run_llm=False),
         )
         return
+
+    # The LLM often calls end_call in the same reply where it asks "Is there
+    # anything else I can help you with?", so the goodbye played straight after
+    # the question. A normal call ends only once the borrower has answered it.
+    if outcome in OUTCOMES_NEEDING_CLOSING_QUESTION:
+        closing = closing_question_state(params.context)
+        if closing == "waiting":
+            logger.info("Refused end_call: waiting for the reply to 'anything else?'")
+            # The question is being spoken now, so the LLM stays quiet and waits.
+            await params.result_callback(
+                {"recorded": False, "reason": "Wait for the borrower to answer your question."},
+                properties=FunctionCallResultProperties(run_llm=False),
+            )
+            return
+        if closing == "not_asked":
+            logger.info("Refused end_call: 'anything else?' not asked yet")
+            await params.result_callback(
+                {
+                    "recorded": False,
+                    "reason": "Before ending, ask the borrower if there is anything else "
+                    "you can help with, and wait for their answer. Do not say goodbye yet.",
+                }
+            )
+            return
 
     if outcome not in OUTCOMES:
         await params.result_callback(
@@ -410,7 +497,14 @@ async def end_call(
     # Speaking and hanging up happen here together, so the LLM cannot hang up
     # without a goodbye, or say goodbye and leave the line open. Both frames go
     # downstream in order, so the goodbye finishes playing before the call closes.
-    await params.llm.push_frame(TTSSpeakFrame(goodbye))
+    # The LLM sometimes leaves out the goodbye. The call must still close with one.
+    if not goodbye.strip():
+        goodbye = default_goodbye(params.context, session.borrower)
+    # If the borrower talks over the goodbye, it must keep playing: the hang-up
+    # cannot be interrupted, so an interrupted goodbye meant a silent hang-up.
+    goodbye_frame = TTSSpeakFrame(goodbye)
+    goodbye_frame.interruptible = False
+    await params.llm.push_frame(goodbye_frame)
     await params.llm.push_frame(EndWorkerFrame())
 
 
